@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="R.E Archives — a classified Resident Evil universe database.">
+    <title>R.E Archives | Intelligence Database</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="app" v-cloak>
+        <div class="site-shell">
+            <header class="topbar">
+                <a class="brand" href="#" @click.prevent="navigate('dashboard')">
+                    <span class="brand-mark">R.E</span>
+                    <span class="brand-copy">
+                        <strong>ARCHIVES</strong>
+                        <small>INTELLIGENCE DATABASE</small>
+                    </span>
+                </a>
+                <div class="topbar-status">
+                    <span class="status-dot"></span>
+                    ARCHIVE SYSTEM ONLINE
+                </div>
+            </header>
+
+            <div class="layout">
+                <aside class="sidebar">
+                    <div class="sidebar-label">DATABASE</div>
+                    <nav class="main-nav" aria-label="Main navigation">
+                        <button v-for="item in navigation" :key="item.id"
+                                class="nav-item" :class="{ active: currentPage === item.id }"
+                                @click="navigate(item.id)">
+                            <span class="nav-symbol">{{ item.symbol }}</span>
+                            <span>{{ item.label }}</span>
+                            <span v-if="item.id === 'characters'" class="nav-count">{{ characters.length }}</span>
+                        </button>
+                    </nav>
+                    <div class="sidebar-bottom">
+                        <div class="classification">CLASSIFICATION</div>
+                        <div class="classification-value">RESTRICTED ACCESS</div>
+                        <p>Unauthorized distribution of archive material is prohibited.</p>
+                        <div class="sidebar-version">PRIVATE ARCHIVE // v1.0</div>
+                    </div>
+                </aside>
+
+                <main class="main-content">
+                    <section v-if="currentPage === 'dashboard'" class="page-section">
+                        <div class="eyebrow">WELCOME BACK // ARCHIVE TERMINAL</div>
+                        <div class="page-heading-row">
+                            <div>
+                                <h1>Intelligence <span>Overview</span></h1>
+                                <p class="page-intro">A centralized archive of personnel, incidents, organizations, and recorded game history.</p>
+                            </div>
+                            <div class="access-stamp"><span>R.E</span><small>ARCHIVE<br>ACCESS</small></div>
+                        </div>
+
+                        <div class="alert-strip">
+                            <span class="alert-icon">!</span>
+                            <div><strong>ARCHIVE NOTICE</strong><span>Records are compiled for reference. Some entries may contain incomplete or disputed information.</span></div>
+                        </div>
+
+                        <div class="stats-grid">
+                            <button class="stat-card" @click="navigate('characters')">
+                                <span class="stat-label">CHARACTER FILES</span>
+                                <strong>{{ characters.length.toString().padStart(2, '0') }}</strong>
+                                <span class="stat-foot">VIEW PERSONNEL <b>↗</b></span>
+                            </button>
+                            <button class="stat-card" @click="navigate('games')">
+                                <span class="stat-label">GAME RECORDS</span>
+                                <strong>{{ games.length.toString().padStart(2, '0') }}</strong>
+                                <span class="stat-foot">VIEW DATABASE <b>↗</b></span>
+                            </button>
+                            <button class="stat-card" @click="navigate('organizations')">
+                                <span class="stat-label">ORGANIZATIONS</span>
+                                <strong>{{ organizations.length.toString().padStart(2, '0') }}</strong>
+                                <span class="stat-foot">VIEW GROUPS <b>↗</b></span>
+                            </button>
+                            <button class="stat-card" @click="navigate('timeline')">
+                                <span class="stat-label">TIMELINE EVENTS</span>
+                                <strong>{{ timelineEvents.length.toString().padStart(2, '0') }}</strong>
+                                <span class="stat-foot">VIEW INCIDENTS <b>↗</b></span>
+                            </button>
+                        </div>
+
+                        <div class="dashboard-grid">
+                            <section class="panel">
+                                <div class="panel-heading">
+                                    <div><span class="eyebrow">PERSONNEL INDEX</span><h2>Featured Files</h2></div>
+                                    <button class="text-link" @click="navigate('characters')">ALL FILES ↗</button>
+                                </div>
+                                <div class="featured-list">
+                                    <button v-for="character in featuredCharacters" :key="character.character_id"
+                                            class="featured-person" @click="openCharacter(character)">
+                                        <span class="person-initials">{{ character.initials }}</span>
+                                        <span class="person-info"><strong>{{ character.name }}</strong><small>{{ character.file_number }} // {{ character.role }}</small></span>
+                                        <span class="person-arrow">↗</span>
+                                    </button>
+                                </div>
+                            </section>
+                            <section class="panel recent-panel">
+                                <div class="panel-heading">
+                                    <div><span class="eyebrow">ARCHIVE DIRECTORY</span><h2>Quick Access</h2></div>
+                                </div>
+                                <button class="directory-link" @click="navigate('relationships')"><span>01</span><div><strong>Relationship Network</strong><small>Personnel connections and affiliations</small></div><b>↗</b></button>
+                                <button class="directory-link" @click="navigate('timeline')"><span>02</span><div><strong>Incident Timeline</strong><small>Chronological event records</small></div><b>↗</b></button>
+                                <button class="directory-link" @click="navigate('organizations')"><span>03</span><div><strong>Organization Registry</strong><small>Groups and known members</small></div><b>↗</b></button>
+                                <button class="directory-link" @click="navigate('games')"><span>04</span><div><strong>Game Database</strong><small>Mainline game records and versions</small></div><b>↗</b></button>
+                            </section>
+                        </div>
+                    </section>
+
+                    <section v-if="currentPage === 'characters'" class="page-section">
+                        <div class="eyebrow">DATABASE // PERSONNEL RECORDS</div>
+                        <div class="page-heading-row">
+                            <div><h1>Character <span>Files</span></h1><p class="page-intro">Personnel dossiers and known appearances across the recorded incidents.</p></div>
+                            <div class="record-total">{{ filteredCharacters.length }} <small>RECORDS FOUND</small></div>
+                        </div>
+                        <div class="toolbar">
+                            <label class="search-box"><span>⌕</span><input v-model.trim="searchQuery" type="search" placeholder="Search personnel, aliases, or file numbers..."></label>
+                            <select v-model="selectedGame" aria-label="Filter by game">
+                                <option value="">ALL GAMES</option>
+                                <option v-for="game in games" :key="game.game_id" :value="game.game_id">{{ game.title }}</option>
+                            </select>
+                        </div>
+                        <div v-if="filteredCharacters.length" class="character-grid">
+                            <button v-for="character in filteredCharacters" :key="character.character_id"
+                                    class="character-card" @click="openCharacter(character)">
+                                <div class="character-card-image">
+                                    <img v-if="character.appearances.length && character.appearances[0].image_path"
+                                         :src="character.appearances[0].image_path" :alt="character.name"
+                                         @error="hideBrokenImage">
+                                    <span class="image-placeholder">{{ character.initials }}</span>
+                                    <span class="file-tag">{{ character.file_number }}</span>
+                                    <span class="card-open">↗</span>
+                                </div>
+                                <div class="character-card-info">
+                                    <span class="eyebrow">{{ character.role }}</span>
+                                    <h3>{{ character.name }}</h3>
+                                    <p>{{ character.occupation }}</p>
+                                    <div class="card-meta"><span>{{ character.status }}</span><span>{{ character.appearances.length }} APPEARANCES</span></div>
+                                </div>
+                            </button>
+                        </div>
+                        <div v-else class="empty-state"><strong>NO MATCHING RECORDS</strong><p>Try another search term or remove the game filter.</p></div>
+                    </section>
+
+                    <section v-if="currentPage === 'relationships'" class="page-section">
+                        <div class="eyebrow">DATABASE // CONNECTION ANALYSIS</div>
+                        <div class="page-heading-row"><div><h1>Relationship <span>Network</span></h1><p class="page-intro">Known connections between individuals in the archive.</p></div></div>
+                        <div class="relationship-list">
+                            <article v-for="(relationship, index) in relationships" :key="index" class="relationship-card">
+                                <button @click="openCharacterById(relationship.character_1_id)">{{ characterName(relationship.character_1_id) }}</button>
+                                <span class="relationship-type"><i></i>{{ relationship.relationship_type }}</span>
+                                <button @click="openCharacterById(relationship.character_2_id)">{{ characterName(relationship.character_2_id) }}</button>
+                                <p>{{ relationship.description }}</p>
+                            </article>
+                        </div>
+                    </section>
+
+                    <section v-if="currentPage === 'timeline'" class="page-section">
+                        <div class="eyebrow">DATABASE // CHRONOLOGICAL RECORDS</div>
+                        <div class="page-heading-row"><div><h1>Incident <span>Timeline</span></h1><p class="page-intro">Major events organized by their in-universe dates, not game release dates.</p></div></div>
+                        <div class="timeline-list">
+                            <article v-for="event in sortedTimeline" :key="event.event_id" class="timeline-event">
+                                <div class="timeline-date">{{ event.event_date }}</div>
+                                <div class="timeline-marker"></div>
+                                <div class="timeline-content">
+                                    <span class="eyebrow">{{ gameTitle(event.game_id) }}</span>
+                                    <h3>{{ event.title }}</h3>
+                                    <p>{{ event.description }}</p>
+                                    <div class="event-people" v-if="event.character_ids && event.character_ids.length">
+                                        <span>ASSOCIATED PERSONNEL</span>
+                                        <button v-for="id in event.character_ids" :key="id" @click="openCharacterById(id)">{{ characterName(id) }}</button>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                    </section>
+
+                    <section v-if="currentPage === 'organizations'" class="page-section">
+                        <div class="eyebrow">DATABASE // GROUP REGISTRY</div>
+                        <div class="page-heading-row"><div><h1>Organization <span>Registry</span></h1><p class="page-intro">Known agencies, corporations, and groups connected to archived incidents.</p></div></div>
+                        <div class="organization-grid">
+                            <article v-for="organization in organizations" :key="organization.organization_id" class="organization-card">
+                                <div class="organization-top"><span class="org-file">{{ organization.file_number }}</span><span class="org-status">{{ organization.status }}</span></div>
+                                <h3>{{ organization.name }}</h3>
+                                <p>{{ organization.description }}</p>
+                                <div class="org-members"><span>KNOWN PERSONNEL</span><div>
+                                    <button v-for="id in organization.member_ids" :key="id" @click="openCharacterById(id)">{{ characterName(id) }}</button>
+                                    <em v-if="!organization.member_ids.length">No confirmed member records</em>
+                                </div></div>
+                            </article>
+                        </div>
+                    </section>
+
+                    <section v-if="currentPage === 'games'" class="page-section">
+                        <div class="eyebrow">DATABASE // GAME RECORDS</div>
+                        <div class="page-heading-row"><div><h1>Game <span>Database</span></h1><p class="page-intro">Mainline series records. Remakes and expanded editions are nested under their original game.</p></div><div class="record-total">{{ games.length }} <small>GAME RECORDS</small></div></div>
+                        <div class="game-list">
+                            <article v-for="game in games" :key="game.game_id" class="game-card">
+                                <div class="game-number">{{ game.file_number }}</div>
+                                <div class="game-main">
+                                    <div class="game-heading"><div><span class="eyebrow">ORIGINAL RELEASE // {{ game.release_year }}</span><h3>{{ game.title }}</h3></div><span class="story-year">STORY: {{ game.story_year }}</span></div>
+                                    <p>{{ game.description }}</p>
+                                    <div class="game-versions" v-if="game.versions.length">
+                                        <span>VERSIONS / EDITIONS</span>
+                                        <div v-for="version in game.versions" :key="version.name" class="version-row"><strong>{{ version.name }}</strong><small>{{ version.release_year }}</small><em>{{ version.note }}</em></div>
+                                    </div>
+                                    <div class="game-characters">
+                                        <span>ARCHIVED CHARACTERS</span>
+                                        <button v-for="character in charactersForGame(game.game_id)" :key="character.character_id" @click="openCharacter(character)">{{ character.name }}</button>
+                                        <em v-if="!charactersForGame(game.game_id).length">No character appearances entered yet</em>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                    </section>
+                    <section v-if="currentPage === 'reflection'" class="page-section">
+                        <div class="reflection-content">
+
+                            <div class="reflection-header">
+                                <h2>R.E ARCHIVES: PROJECT REFLECTION</h2>
+                                <p>PROJECT DOCUMENTATION // DEVELOPMENT SUMMARY</p>
+                            </div>
+
+                            <div class="reflection-section">
+                                <h3>01 // FUNCTION</h3>
+
+                                <p>
+                                    For my final project, I created R.E Archives, an interactive
+                                    database inspired by the Resident Evil video game series.
+                                    The purpose of this project was to organize information from
+                                    the Resident Evil universe into one centralized archive where
+                                    users can explore characters, games, relationships, timeline
+                                    events, and organizations. I wanted to create something that
+                                    was both functional and visually engaging while applying the
+                                    web development concepts I learned throughout the course.
+                                </p>
+
+                                <p>
+                                    R.E Archives is organized into seven main sections: Dashboard,
+                                    Characters, Relationships, Timeline, Organizations, Game
+                                    Database, and Project Reflection. The Dashboard introduces
+                                    the archive and provides an overview of the information
+                                    available. The Characters section allows users to browse
+                                    character records and open individual dossiers containing
+                                    details such as biographies, affiliations, and game
+                                    appearances. Character profiles also include an image
+                                    slideshow to display different appearances across the games.
+                                </p>
+
+                                <p>
+                                    The Relationships section organizes connections between
+                                    characters, while the Timeline presents important events in
+                                    chronological order based on the Resident Evil universe's
+                                    story. The Organizations section provides information about
+                                    groups and their associated members. Finally, the Game
+                                    Database contains records for the mainline Resident Evil
+                                    games, including their release years, story information,
+                                    and related versions.
+                                </p>
+
+                                <p>
+                                    These sections work together to make the archive easier to
+                                    navigate and allow users to explore the connections between
+                                    different parts of the series.
+                                </p>
+                            </div>
+
+                            <div class="reflection-section">
+                                <h3>02 // DESIGN</h3>
+
+                                <p>
+                                    I chose a classified intelligence archive theme to match
+                                    the atmosphere of the Resident Evil series. The design uses
+                                    dark backgrounds, muted red accents, and neutral text colors
+                                    to create the appearance of a confidential database. I also
+                                    used dossier-style layouts, information panels, and file
+                                    identification numbers to make the records feel like
+                                    official intelligence documents.
+                                </p>
+
+                                <p>
+                                    I wanted the design to be immersive without making the
+                                    information difficult to read. For that reason, I organized
+                                    the content into separate sections and used consistent
+                                    styling throughout the website. I also focused on making
+                                    the character profiles and other information panels easy
+                                    to navigate so users could explore the database without
+                                    feeling overwhelmed.
+                                </p>
+                            </div>
+
+                            <div class="reflection-section">
+                                <h3>03 // CONCEPTS AND TECHNOLOGIES</h3>
+
+                                <p>
+                                    I used HTML5, CSS, JavaScript, and Vue.js to develop the
+                                    project. HTML provided the structure for the different
+                                    sections and content, while CSS controlled the layout,
+                                    colors, typography, and overall visual appearance.
+                                </p>
+
+                                <p>
+                                    JavaScript was used to organize the archive's information
+                                    into data structures, including arrays and objects for
+                                    characters, games, organizations, relationships, and
+                                    timeline events. This allowed information to be stored
+                                    in an organized format and connected through identifiers.
+                                    For example, character records can reference organizations
+                                    they belong to, games they appear in, and relationships
+                                    with other characters.
+                                </p>
+
+                                <p>
+                                    Vue.js helped make the website interactive by managing
+                                    application data and interface updates. I used Vue features
+                                    such as data properties, computed properties, methods,
+                                    and conditional rendering to control navigation, display
+                                    character information, and operate the image slideshow.
+                                    These concepts allowed the website to update its content
+                                    dynamically without requiring a separate HTML page for
+                                    every record.
+                                </p>
+
+                                <p>
+                                    Another important concept I applied was separating the
+                                    project's structure, styling, and functionality into
+                                    different files. Keeping HTML, CSS, and JavaScript
+                                    organized separately made the project easier to maintain
+                                    and update as I added more features.
+                                </p>
+                            </div>
+
+                            <div class="reflection-section">
+                                <h3>04 // CONCLUSION</h3>
+
+                                <p>
+                                    Overall, developing R.E Archives helped me understand
+                                    how HTML, CSS, JavaScript, and Vue.js can work together
+                                    to create an interactive website. I learned how to
+                                    organize larger amounts of information, connect related
+                                    data, and use JavaScript and Vue to make a website more
+                                    dynamic.
+                                </p>
+
+                                <p>
+                                    One of the biggest challenges was keeping the different
+                                    sections and their connections organized as the project
+                                    grew. However, working through these challenges helped
+                                    me better understand how data structures and front-end
+                                    functionality interact. I am proud of how the project
+                                    combines a subject I enjoy with the technical concepts
+                                    I learned throughout the course.
+                                </p>
+                            </div>
+                        </section>
+                    <footer class="page-footer">
+                        <span>R.E ARCHIVES // UNOFFICIAL FAN DATABASE</span>
+                        <span>ENABLED BY CHASE'S OBSESSION</span>
+                    </footer>
+                </main>
+            </div>
+        </div>
+
+        <!-- Character dossier modal -->
+        <div v-if="selectedCharacter" class="modal-backdrop" @click.self="closeCharacter" @keydown.esc="closeCharacter">
+            <section class="dossier-modal" role="dialog" aria-modal="true" :aria-label="selectedCharacter.name + ' dossier'">
+                <button class="modal-close" @click="closeCharacter" aria-label="Close dossier">×</button>
+                <div class="dossier-header">
+                    <div><span class="eyebrow">PERSONNEL DOSSIER // {{ selectedCharacter.file_number }}</span><h2>{{ selectedCharacter.name }}</h2><p>{{ selectedCharacter.role }} · {{ selectedCharacter.occupation }}</p></div>
+                    <span class="dossier-classification">RESTRICTED</span>
+                </div>
+                <div class="dossier-body">
+                    <div class="dossier-visual">
+                        <div class="slideshow-frame">
+                            <img v-if="currentAppearance && currentAppearance.image_path"
+                                 :src="currentAppearance.image_path" :alt="selectedCharacter.name"
+                                 @error="hideBrokenImage">
+                            <span class="image-placeholder dossier-placeholder">{{ selectedCharacter.initials }}</span>
+                            <button v-if="selectedCharacter.appearances.length > 1" class="slide-arrow previous" @click="previousImage" aria-label="Previous appearance">‹</button>
+                            <button v-if="selectedCharacter.appearances.length > 1" class="slide-arrow next" @click="nextImage" aria-label="Next appearance">›</button>
+                        </div>
+                        <div class="slide-caption">
+                            <span>{{ currentAppearance ? gameTitle(currentAppearance.game_id) : 'NO IMAGE RECORD' }}</span>
+                            <span>{{ selectedCharacter.appearances.length ? (activeImageIndex + 1) + ' / ' + selectedCharacter.appearances.length : '0 / 0' }}</span>
+                        </div>
+                        <div v-if="selectedCharacter.appearances.length > 1" class="slide-dots">
+                            <button v-for="(appearance, index) in selectedCharacter.appearances" :key="index"
+                                    :class="{ active: index === activeImageIndex }" @click="setImage(index)"
+                                    :aria-label="'Show appearance ' + (index + 1)"></button>
+                        </div>
+                    </div>
+                    <div class="dossier-details">
+                        <div class="detail-block"><span>FULL NAME</span><strong>{{ selectedCharacter.full_name || 'Unknown' }}</strong></div>
+                        <div class="detail-block"><span>KNOWN ALIASES</span><strong>{{ selectedCharacter.aliases.join(', ') || 'None recorded' }}</strong></div>
+                        <div class="detail-block"><span>FIRST APPEARANCE</span><strong>{{ selectedCharacter.first_appearance }}</strong></div>
+                        <div class="detail-block"><span>CURRENT STATUS</span><strong>{{ selectedCharacter.status }}</strong></div>
+                        <div class="detail-block"><span>KNOWN AFFILIATIONS</span><strong>{{ organizationNames(selectedCharacter.organization_ids) }}</strong></div>
+                        <div class="detail-block biography"><span>BACKGROUND SUMMARY</span><p>{{ selectedCharacter.biography }}</p></div>
+                        <div class="detail-block"><span>RECORDED GAME APPEARANCES</span><div class="tag-list"><span v-for="appearance in selectedCharacter.appearances" :key="appearance.game_id">{{ gameTitle(appearance.game_id) }}</span><em v-if="!selectedCharacter.appearances.length">No appearances recorded</em></div></div>
+                        <div class="detail-block"><span>KNOWN CONNECTIONS</span><div class="connection-list">
+                            <button v-for="(relationship, index) in relationshipsFor(selectedCharacter.character_id)" :key="index"
+                                    @click="openCharacterById(otherCharacterId(relationship, selectedCharacter.character_id))">
+                                {{ characterName(otherCharacterId(relationship, selectedCharacter.character_id)) }} <small>{{ relationship.relationship_type }}</small>
+                            </button>
+                            <em v-if="!relationshipsFor(selectedCharacter.character_id).length">No connections recorded</em>
+                        </div></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
