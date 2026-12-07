@@ -216,7 +216,9 @@ const relationships = [
     { character_1_id: 5, character_2_id: 6, relationship_type: "Professional association", description: "Ada and Wesker have had a history of working within overlapping covert operations." },
     { character_1_id: 4, character_2_id: 8, relationship_type: "Outbreak allies", description: "Carlos assists Jill during the Raccoon City outbreak and helps her escape." },
     { character_1_id: 9, character_2_id: 2, relationship_type: "Protective Bond", description: "Claire Redfield protected Sherry during the Raccoon City outbreak. The two developed a close bond, and Claire became an important figure in Sherry's life." },
-    { character_1_id: 9, character_2_id: 1, relationship_type: "Colleagues", description: "Sherry and Leon S. Kennedy share a connection through the Raccoon City outbreak and later government service." }
+    { character_1_id: 9, character_2_id: 1, relationship_type: "Colleagues", description: "Sherry and Leon S. Kennedy share a connection through the Raccoon City outbreak and later government service." },
+    { character_1_id: 1, character_2_id:3, relationship_type: "Colleagues", description: "Leon and Chris have worked together on multiple bioterrorism incidents and share a professional bond." },
+    { character_1_id: 7, character_2_id: 3, relationship_type: "Allies", description: "Ethan Winters and Chris Redfield collaborate to address the bioterrorism threat in both louisiana and later in Europe- Chris has custody of Ethan's daughter Rosemary after Ethan passes away." },
 ];
 
 const organizations = [
@@ -250,6 +252,10 @@ new Vue({
         selectedGame: "",
         selectedCharacter: null,
         activeImageIndex: 0,
+        selectedNetworkCharacterId: null,
+        selectedNetworkRelationshipIndex: null,
+        draggedNetworkCharacterId: null,
+        networkPositions: {},
         navigation: [
             { id: "dashboard", label: "Dashboard", symbol: "⌂" },
             { id: "characters", label: "Characters", symbol: "▤" },
@@ -288,6 +294,45 @@ new Vue({
         currentAppearance() {
             if (!this.selectedCharacter || !this.selectedCharacter.appearances.length) return null;
             return this.selectedCharacter.appearances[this.activeImageIndex] || this.selectedCharacter.appearances[0];
+        },
+        networkNodes() {
+            return this.characters.map((character, index) => {
+                const savedPosition = this.networkPositions[character.character_id];
+                return {
+                    ...character,
+                    x: savedPosition ? savedPosition.x : 140 + (index % 4) * 270,
+                    y: savedPosition ? savedPosition.y : 110 + Math.floor(index / 4) * 190
+                };
+            });
+        },
+        networkConnections() {
+            return this.relationships.map((relationship, index) => {
+                const first = this.networkNodes.find(
+                    character => character.character_id === relationship.character_1_id
+                );
+                const second = this.networkNodes.find(
+                    character => character.character_id === relationship.character_2_id
+                );
+                if (!first || !second) return null;
+                return {
+                    ...relationship,
+                    index: index,
+                    x1: first.x,
+                    y1: first.y,
+                    x2: second.x,
+                    y2: second.y
+                };
+            }).filter(connection => connection !== null);
+        },
+        selectedNetworkCharacter() {
+            return this.characters.find(
+                character => character.character_id === this.selectedNetworkCharacterId
+            ) || null;
+        },
+        selectedNetworkRelationship() {
+            if (this.selectedNetworkRelationshipIndex === null) return null;
+
+            return this.relationships[this.selectedNetworkRelationshipIndex] || null;
         }
     },
     methods: {
@@ -354,7 +399,66 @@ new Vue({
                 const organization = this.organizations.find(item => item.organization_id === id);
                 return organization ? organization.name : null;
             }).filter(Boolean).join(", ");
-        }
+        },
+        selectNetworkCharacter(id) {
+            this.selectedNetworkCharacterId = id;
+            this.selectedNetworkRelationshipIndex = null;
+        },
+        selectNetworkRelationship(index) {
+            this.selectedNetworkRelationshipIndex = index;
+            this.selectedNetworkCharacterId = null;
+        },
+        clearNetworkSelection() {
+            this.selectedNetworkCharacterId = null;
+            this.selectedNetworkRelationshipIndex = null;
+        },
+        isNetworkNodeConnected(characterId) {
+            return this.relationships.some(relationship => {
+                return (
+                    relationship.character_1_id === this.selectedNetworkCharacterId &&
+                    relationship.character_2_id === characterId
+                ) || (
+                    relationship.character_2_id === this.selectedNetworkCharacterId &&
+                    relationship.character_1_id === characterId
+                );
+            });
+        },
+        startNetworkDrag(event, characterId) {
+            if (event.button !== 0) return;
+            this.draggedNetworkCharacterId = characterId;
+            this.selectNetworkCharacter(characterId);
+            const svg = event.currentTarget.ownerSVGElement;
+            if (svg) {
+                svg.setPointerCapture(event.pointerId);
+            }
+        },
+        moveNetworkNode(event) {
+            if (this.draggedNetworkCharacterId === null) return;
+            const svg = event.currentTarget;
+            const rect = svg.getBoundingClientRect();
+            let x = (event.clientX - rect.left) / rect.width * 1100;
+            let y = (event.clientY - rect.top) / rect.height * 720;
+            x = Math.max(90, Math.min(1010, x));
+            y = Math.max(50, Math.min(670, y));
+            this.$set(this.networkPositions, this.draggedNetworkCharacterId, {
+                x: x,
+                y: y
+            });
+        },
+        endNetworkDrag() {
+            if (this.draggedNetworkCharacterId === null) return;
+            localStorage.setItem(
+                "reArchivesNetworkPositions",
+                JSON.stringify(this.networkPositions)
+            );
+            this.draggedNetworkCharacterId = null;
+        },
+        resetNetworkPositions() {
+            this.networkPositions = {};
+            localStorage.removeItem("reArchivesNetworkPositions");
+            this.clearNetworkSelection();
+        },
+
     },
     watch: {
         selectedCharacter(value) {

@@ -364,3 +364,360 @@ h1 span { color: #b8b9b7; font-weight: 400; }
     .detail-block.biography { grid-column: auto; }
     .dossier-classification { display: none; }
 }
+
+/* =========================================
+   RELATIONSHIP NETWORK
+========================================= */
+
+.network-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 18px;
+    margin: 25px 0 15px;
+    background: #17191d;
+    border: 1px solid #303238;
+}
+
+.network-instructions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: #d6d6d6;
+}
+
+.network-instructions small {
+    color: #777b83;
+    font-size: 9px;
+    margin-left: 8px;
+}
+
+.network-status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #a33d49;
+}
+
+.network-reset,
+.network-clear {
+    padding: 9px 12px;
+    background: transparent;
+    border: 1px solid #493139;
+    color: #c47b83;
+    font-size: 10px;
+    letter-spacing: 1px;
+    cursor: pointer;
+}
+
+.network-reset:hover,
+.network-clear:hover {
+    background: #382126;
+}
+
+.network-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 260px;
+    gap: 15px;
+    align-items: stretch;
+}
+
+.network-canvas {
+    min-width: 0;
+    overflow: auto;
+    background-color: #111317;
+    border: 1px solid #303238;
+    background-image:
+        radial-gradient(#35383e 1px, transparent 1px);
+    background-size: 22px 22px;
+}
+
+.relationship-map {
+    display: block;
+    width: 100%;
+    min-width: 700px;
+    height: auto;
+    touch-action: none;
+}
+
+.network-connections line {
+    stroke: #694149;
+    stroke-width: 1.5;
+    opacity: 0.7;
+    cursor: pointer;
+    transition: stroke 0.2s, opacity 0.2s;
+}
+
+.network-connections line:hover,
+.network-connections line.active {
+    stroke: #d45b69;
+    stroke-width: 3;
+    opacity: 1;
+}
+
+.network-line-label {
+    fill: #a9a1a4;
+    font-size: 11px;
+    text-anchor: middle;
+    paint-order: stroke;
+    stroke: #111317;
+    stroke-width: 5px;
+    stroke-linejoin: round;
+    cursor: pointer;
+}
+
+.network-node {
+    cursor: grab;
+}
+
+.network-node:active {
+    cursor: grabbing;
+}
+
+.network-node-background {
+    fill: #202329;
+    stroke: #55505a;
+    stroke-width: 1.5;
+    transition: fill 0.2s, stroke 0.2s;
+}
+
+.network-node:hover .network-node-background {
+    fill: #302329;
+    stroke: #a64c58;
+}
+
+.network-node.selected .network-node-background {
+    fill: #382127;
+    stroke: #d15a68;
+    stroke-width: 2.5;
+}
+
+.network-node.connected .network-node-background {
+    stroke: #a64c58;
+}
+
+.network-node-file {
+    fill: #b47a80;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.network-node-name {
+    fill: #eeeeee;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.network-node-indicator {
+    fill: #a84c58;
+}
+
+.network-map-footer {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 15px;
+    border-top: 1px solid #303238;
+    color: #777b83;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.network-details {
+    display: flex;
+    flex-direction: column;
+    min-height: 400px;
+    padding: 18px;
+    background: #17191d;
+    border: 1px solid #303238;
+}
+
+.network-details-header {
+    padding-bottom: 15px;
+    border-bottom: 1px solid #303238;
+}
+
+.network-details-header h3 {
+    margin: 8px 0 0;
+    font-size: 17px;
+    color: #eeeeee;
+}
+
+.network-detail-content {
+    padding-top: 20px;
+}
+
+.network-detail-label,
+.network-person > span,
+.network-description > span {
+    display: block;
+    margin-bottom: 9px;
+    color: #a75c65;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.network-detail-content h4 {
+    margin: 0 0 20px;
+    color: #eeeeee;
+    font-size: 18px;
+}
+
+.network-person {
+    margin: 18px 0;
+}
+
+.network-person button,
+.network-connection-item button {
+    display: block;
+    padding: 0;
+    background: none;
+    border: none;
+    color: #e2dfe0;
+    text-align: left;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.network-person button:hover,
+.network-connection-item button:hover {
+    color: #d46b75;
+}
+
+.network-description {
+    margin-top: 22px;
+    padding-top: 15px;
+    border-top: 1px solid #303238;
+}
+
+.network-description p,
+.network-empty p {
+    color: #a4a6ac;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.network-connection-item {
+    padding: 10px 0;
+    border-bottom: 1px solid #303238;
+}
+
+.network-connection-item small {
+    display: block;
+    margin-top: 5px;
+    color: #a75c65;
+    font-size: 10px;
+}
+
+.network-view-dossier {
+    width: 100%;
+    padding: 11px;
+    margin: 5px 0 15px;
+    background: #382127;
+    border: 1px solid #71404a;
+    color: #e4c2c5;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.network-view-dossier:hover {
+    background: #512a33;
+}
+
+.network-empty {
+    margin: auto 0;
+    text-align: center;
+}
+
+.network-empty-icon {
+    display: block;
+    color: #a64c58;
+    font-size: 35px;
+}
+
+.network-empty h4 {
+    color: #dedede;
+    font-size: 14px;
+}
+
+.network-empty p {
+    font-size: 11px;
+}
+
+.network-clear {
+    margin-top: auto;
+}
+
+.network-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+    padding: 18px 5px;
+    color: #999ba1;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.network-legend span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.legend-node,
+.legend-line,
+.legend-active {
+    display: inline-block;
+    width: 13px;
+    height: 13px;
+}
+
+.legend-node {
+    background: #382127;
+    border: 1px solid #a64c58;
+    border-radius: 3px;
+}
+
+.legend-line {
+    height: 2px;
+    background: #694149;
+}
+
+.legend-active {
+    height: 2px;
+    background: #d45b69;
+}
+
+.network-hint {
+    color: #777b83;
+    font-size: 9px;
+    letter-spacing: 1px;
+    line-height: 1.8;
+}
+
+@media (max-width: 900px) {
+    .network-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .network-details {
+        min-height: 280px;
+    }
+}
+
+@media (max-width: 550px) {
+    .network-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .network-instructions {
+        flex-wrap: wrap;
+    }
+
+    .network-map-footer {
+        font-size: 8px;
+    }
+}

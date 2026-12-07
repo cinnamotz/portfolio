@@ -145,18 +145,235 @@
                         <div v-else class="empty-state"><strong>NO MATCHING RECORDS</strong><p>Try another search term or remove the game filter.</p></div>
                     </section>
 
+                    
                     <section v-if="currentPage === 'relationships'" class="page-section">
+
                         <div class="eyebrow">DATABASE // CONNECTION ANALYSIS</div>
-                        <div class="page-heading-row"><div><h1>Relationship <span>Network</span></h1><p class="page-intro">Known connections between individuals in the archive.</p></div></div>
-                        <div class="relationship-list">
-                            <article v-for="(relationship, index) in relationships" :key="index" class="relationship-card">
-                                <button @click="openCharacterById(relationship.character_1_id)">{{ characterName(relationship.character_1_id) }}</button>
-                                <span class="relationship-type"><i></i>{{ relationship.relationship_type }}</span>
-                                <button @click="openCharacterById(relationship.character_2_id)">{{ characterName(relationship.character_2_id) }}</button>
-                                <p>{{ relationship.description }}</p>
-                            </article>
+
+                        <div class="page-heading-row">
+                            <div>
+                                <h1>Relationship <span>Network</span></h1>
+                                <p class="page-intro">
+                                    Explore connections between archived personnel.
+                                    Select a character or relationship to inspect their records.
+                                </p>
+                            </div>
+                            <div class="record-total">
+                                {{ relationships.length }}
+                                <small>RECORDED CONNECTIONS</small>
+                            </div>
                         </div>
+
+                        <div class="network-toolbar">
+                            <div class="network-instructions">
+                                <span class="network-status-dot"></span>
+                                INTERACTIVE CONNECTION MAP
+                                <small>DRAG NODES TO REARRANGE</small>
+                            </div>
+
+                            <button class="network-reset" @click="resetNetworkPositions">
+                                RESET MAP POSITIONS
+                            </button>
+                        </div>
+
+                        <div class="network-layout">
+
+                            <div class="network-canvas">
+
+                                <svg
+                                    class="relationship-map"
+                                    viewBox="0 0 1100 720"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    @pointermove="moveNetworkNode"
+                                    @pointerup="endNetworkDrag"
+                                    @pointercancel="endNetworkDrag"
+                                    @pointerleave="endNetworkDrag"
+                                >
+
+                                    <g class="network-connections">
+
+                                        <g v-for="connection in networkConnections"
+                                        :key="'connection-' + connection.index">
+
+                                            <line
+                                                :x1="connection.x1"
+                                                :y1="connection.y1"
+                                                :x2="connection.x2"
+                                                :y2="connection.y2"
+                                                :class="{
+                                                    active:
+                                                        selectedNetworkRelationshipIndex === connection.index ||
+                                                        selectedNetworkCharacterId === connection.character_1_id ||
+                                                        selectedNetworkCharacterId === connection.character_2_id
+                                                }"
+                                                @click.stop="selectNetworkRelationship(connection.index)"
+                                            />
+
+                                            <text
+                                                :x="(connection.x1 + connection.x2) / 2"
+                                                :y="(connection.y1 + connection.y2) / 2 - 8"
+                                                class="network-line-label"
+                                                @click.stop="selectNetworkRelationship(connection.index)"
+                                            >
+                                                {{ connection.relationship_type }}
+                                            </text>
+
+                                        </g>
+
+                                    </g>
+
+                                    <g v-for="character in networkNodes"
+                                    :key="character.character_id"
+                                    class="network-node"
+                                    :class="{
+                                        selected: selectedNetworkCharacterId === character.character_id,
+                                        connected: selectedNetworkCharacterId &&
+                                            isNetworkNodeConnected(character.character_id)
+                                    }"
+                                    :transform="'translate(' + (character.x - 85) + ',' + (character.y - 32) + ')'"
+                                    @pointerdown.stop.prevent="startNetworkDrag($event, character.character_id)"
+                                    @click.stop="selectNetworkCharacter(character.character_id)"
+                                    @dblclick.stop="openCharacter(character)"
+                                    >
+
+                                        <rect
+                                            class="network-node-background"
+                                            width="170"
+                                            height="64"
+                                            rx="5"
+                                        />
+
+                                        <text x="14" y="24" class="network-node-file">
+                                            {{ character.file_number }}
+                                        </text>
+
+                                        <text x="14" y="44" class="network-node-name">
+                                            {{ character.name }}
+                                        </text>
+
+                                        <circle cx="153" cy="17" r="4" class="network-node-indicator"/>
+
+                                    </g>
+
+                                </svg>
+
+                                <div class="network-map-footer">
+                                    <span>PERSONNEL CONNECTION ANALYSIS</span>
+                                    <span>{{ characters.length }} PERSONNEL FILES</span>
+                                </div>
+
+                            </div>
+
+                            <aside class="network-details">
+
+                                <div class="network-details-header">
+                                    <span class="eyebrow">INTELLIGENCE REPORT</span>
+                                    <h3>Connection Details</h3>
+                                </div>
+
+                                <div v-if="selectedNetworkRelationship"
+                                    class="network-detail-content">
+
+                                    <span class="network-detail-label">RELATIONSHIP TYPE</span>
+
+                                    <h4>{{ selectedNetworkRelationship.relationship_type }}</h4>
+
+                                    <div class="network-person">
+                                        <span>FIRST INDIVIDUAL</span>
+                                        <button @click="openCharacterById(selectedNetworkRelationship.character_1_id)">
+                                            {{ characterName(selectedNetworkRelationship.character_1_id) }}
+                                        </button>
+                                    </div>
+
+                                    <div class="network-person">
+                                        <span>SECOND INDIVIDUAL</span>
+                                        <button @click="openCharacterById(selectedNetworkRelationship.character_2_id)">
+                                            {{ characterName(selectedNetworkRelationship.character_2_id) }}
+                                        </button>
+                                    </div>
+
+                                    <div class="network-description">
+                                        <span>CONNECTION SUMMARY</span>
+                                        <p>{{ selectedNetworkRelationship.description }}</p>
+                                    </div>
+
+                                </div>
+
+                                <div v-else-if="selectedNetworkCharacter"
+                                    class="network-detail-content">
+
+                                    <span class="network-detail-label">PERSONNEL RECORD</span>
+
+                                    <h4>{{ selectedNetworkCharacter.name }}</h4>
+
+                                    <p>{{ selectedNetworkCharacter.file_number }}</p>
+
+                                    <button class="network-view-dossier"
+                                            @click="openCharacter(selectedNetworkCharacter)">
+                                        OPEN CHARACTER DOSSIER →
+                                    </button>
+
+                                    <div class="network-person">
+                                        <span>KNOWN CONNECTIONS</span>
+
+                                        <div v-for="(relationship, index) in relationshipsFor(selectedNetworkCharacter.character_id)"
+                                            :key="index"
+                                            class="network-connection-item">
+
+                                            <button @click="selectNetworkRelationship(
+                                                relationships.indexOf(relationship)
+                                            )">
+                                                {{ characterName(otherCharacterId(
+                                                    relationship,
+                                                    selectedNetworkCharacter.character_id
+                                                )) }}
+                                            </button>
+
+                                            <small>{{ relationship.relationship_type }}</small>
+
+                                        </div>
+
+                                        <em v-if="!relationshipsFor(selectedNetworkCharacter.character_id).length">
+                                            No recorded connections.
+                                        </em>
+                                    </div>
+
+                                </div>
+
+                                <div v-else class="network-empty">
+
+                                    <span class="network-empty-icon">⌘</span>
+
+                                    <h4>No Record Selected</h4>
+
+                                    <p>
+                                        Select a character node or a connection line
+                                        to view additional intelligence.
+                                    </p>
+
+                                </div>
+
+                                <button class="network-clear"
+                                        @click="clearNetworkSelection">
+                                    CLEAR SELECTION
+                                </button>
+
+                            </aside>
+
+                        </div>
+
+                        <div class="network-legend">
+                            <span><i class="legend-node"></i> CHARACTER RECORD</span>
+                            <span><i class="legend-line"></i> RECORDED RELATIONSHIP</span>
+                            <span><i class="legend-active"></i> SELECTED CONNECTION</span>
+                        </div>
+
+                        <p class="network-hint">
+                            SINGLE CLICK: SELECT RECORD // DRAG: REPOSITION CHARACTER
+                        </p>
+
                     </section>
+
 
                     <section v-if="currentPage === 'timeline'" class="page-section">
                         <div class="eyebrow">DATABASE // CHRONOLOGICAL RECORDS</div>
