@@ -1,541 +1,546 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Chase Lin's portfolio">
-  <title>Chase's Portfolio</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Chase Lin's personal portfolio — a little corner of the internet.">
+    <meta name="theme-color" content="#b9d3ee">
+    <link rel="icon" href="assets/images/favicon.png" type="image/x-icon">
+    <title>CHASE.EXE — Personal Portfolio</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anonymous+Pro:wght@400;700&family=Neuton:wght@300;400&family=WindSong:wght@500&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anonymous+Pro:wght@400;700&family=DM+Mono:wght@400;500&family=Pixelify+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <style>
-    :root {
-      --background: #F0F0F0;
-      --cream: #F5F4F0;
-      --tan: #E6C9B1;
-      --text: #9C998C;
-      --highlight: #F7E6D7;
-      --dark: #000000;
-      --body-font: "Neuton", serif;
-      --display-font: "WindSong", cursive;
-      --mono-font: "Anonymous Pro", monospace;
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      min-width: 320px;
-      background: var(--background);
-      color: var(--text);
-      font-family: var(--body-font);
-      font-weight: 300;
-    }
-    img { display: block; max-width: 100%; }
-    a { color: inherit; }
-    section { scroll-margin-top: 1rem; }
-
-    .site-header {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2rem;
-      padding: 2.5rem 1.5rem;
-      background: rgba(245, 244, 240, .9);
-      border-bottom: 1px solid rgba(0, 0, 0, .07);
-    }
-    .logo { width: min(35rem, 90vw); }
-    .main-nav {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: .75rem;
-    }
-    .main-nav a, .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 8rem;
-      min-height: 2.25rem;
-      padding: .5rem .8rem;
-      background: var(--tan);
-      color: #fff;
-      font: 700 .75rem var(--mono-font);
-      letter-spacing: .125rem;
-      text-decoration: none;
-      text-transform: uppercase;
-      transition: background .25s ease, transform .25s ease;
-    }
-    .main-nav a:hover, .button:hover {
-      background: var(--text);
-      transform: scale(1.04);
-    }
-
-    .hero {
-      min-height: 27rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 5rem 1.5rem;
-      text-align: center;
-    }
-    .script-title {
-      margin: 0;
-      color: var(--text);
-      font: 500 clamp(4rem, 10vw, 6.8rem)/1.1 var(--display-font);
-    }
-    .script-title strong { color: var(--tan); }
-    .subtitle {
-      max-width: 45rem;
-      margin: 1.5rem auto 0;
-      font: italic 300 1.15rem/1.8 var(--body-font);
-    }
-
-    .section {
-      padding: 5rem max(1.5rem, calc((100vw - 75rem) / 2));
-      background: var(--cream);
-      border-bottom: 1px solid rgba(0, 0, 0, .07);
-    }
-    .section-heading {
-      margin: 0 0 1rem;
-      text-align: center;
-      font: 500 clamp(3rem, 7vw, 4.5rem)/1.2 var(--display-font);
-    }
-    .section-heading strong { color: var(--tan); }
-    .section-subtitle {
-      margin: 0 auto 3rem;
-      text-align: center;
-      font: 300 1.1rem/1.8 var(--body-font);
-    }
-
-    .about-layout, .project {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-      align-items: center;
-      gap: 3rem;
-      max-width: 75rem;
-      margin: 0 auto;
-    }
-    .about-photo {
-      width: 100%;
-      max-width: 25rem;
-      aspect-ratio: 1;
-      object-fit: cover;
-      margin: 0 auto;
-    }
-    .bio {
-      text-align: center;
-      font: 300 1.1rem/2.1 var(--body-font);
-    }
-    .bio p { margin: 0 0 1rem; }
-    mark {
-      padding: .1rem .35rem;
-      background: var(--highlight);
-      color: inherit;
-    }
-    .favorites {
-      margin: 1.5rem 0 0;
-      padding: 0;
-      list-style: none;
-      color: var(--dark);
-      font: 400 .9rem/1.7 var(--mono-font);
-      text-transform: lowercase;
-    }
-    .favorites li { margin: .6rem 0; }
-
-    .projects-section {
-      padding-right: 0;
-      padding-bottom: 0;
-      padding-left: 0;
-      background: var(--background);
-    }
-    .projects-section > .section-heading,
-    .projects-section > .section-subtitle { padding: 0 1.5rem; }
-    .project {
-      grid-template-columns: 1fr 1fr;
-      gap: 3rem;
-      max-width: none;
-      margin: 0;
-      padding: 4rem max(1.5rem, calc((100vw - 75rem) / 2));
-      background: var(--cream);
-    }
-    .project:nth-of-type(even) { background: var(--background); }
-    .project h3 strong { color: var(--tan); }
-    .project-image-link { display: block; }
-    .project-image {
-      width: 100%;
-      height: 24rem;
-      object-fit: contain;
-      object-position: center;
-    }
-    .project h3 {
-      margin: 0 0 1rem;
-      font: 500 clamp(2.5rem, 5vw, 4rem)/1.15 var(--display-font);
-      text-align: center;
-    }
-    .project p {
-      margin: 0;
-      text-align: center;
-      font: 300 1rem/2 var(--body-font);
-    }
-
-    .resume-layout, .contact-layout {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      align-items: center;
-      gap: 3rem;
-      max-width: 75rem;
-      margin: 0 auto;
-    }
-    .resume-image, .contact-image {
-      width: 100%;
-      max-height: 32rem;
-      object-fit: contain;
-    }
-    .resume-content, .contact-content { text-align: center; }
-    .resume-content .section-heading, .contact-content .section-heading { margin-bottom: 2rem; }
-    .social-links {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 1.5rem;
-      margin-top: 2rem;
-      font: 700 .9rem var(--mono-font);
-      text-transform: uppercase;
-    }
-    .social-links a { text-decoration: none; }
-    .social-links a:hover { color: var(--tan); }
-
-    body > header,
-    body > main {
-      transition: opacity .25s ease-in-out;
-    }
-    body.is-loading { pointer-events: none; }
-    body.is-loading > header,
-    body.is-loading > main { opacity: 0; }
-
-    #loader {
-      position: fixed;
-      top: calc(50% - 1.5rem);
-      left: calc(50% - 1.5rem);
-      width: 3rem;
-      height: 3rem;
-      background: center / contain no-repeat;
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transition: opacity 1s ease, visibility 1s;
-      z-index: 100000;
-    }
-    body.with-loader #loader {
-      background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iOTZweCIgaGVpZ2h0PSI5NnB4IiB2aWV3Qm94PSIwIDAgOTYgOTYiIHpvb21BbmRQYW49ImRpc2FibGUiPjxzdHlsZT5jaXJjbGUgeyBmaWxsOiB0cmFuc3BhcmVudDsgc3Ryb2tlOiAjREVERURFOyBzdHJva2Utd2lkdGg6IDJweDsgfTwvc3R5bGU+PGRlZnM+PGNsaXBQYXRoIGlkPSJjb3JuZXIiPjxwb2x5Z29uIHBvaW50cz0iMCwwIDQ4LDAgNDgsNDggOTYsNDggOTYsOTYgMCw5NiIgLz48L2NsaXBQYXRoPjwvZGVmcz48ZyBjbGlwLXBhdGg9InVybCgjY29ybmVyKSI+PGNpcmNsZSBjeD0iNDgiIGN5PSI0OCIgcj0iMzIiIHZlY3Rvci1lZmZlY3Q9Im5vbi1zY2FsaW5nLXN0cm9rZSIgLz48YW5pbWF0ZVRyYW5zZm9ybSBhdHRyaWJ1dGVOYW1lPSJ0cmFuc2Zvcm0iIGF0dHJpYnV0ZVR5cGU9IlhNTCIgdHlwZT0icm90YXRlIiBmcm9tPSIwIDQ4IDQ4IiB0bz0iMzYwIDQ4IDQ4IiBkdXI9IjFzIiByZXBlYXREdXI9ImluZGVmaW5pdGUiIC8+PC9nPjwvc3ZnPg==');
-      opacity: 1;
-      visibility: visible;
-    }
-    body.is-playing.with-loader #loader {
-      opacity: 0;
-      visibility: hidden;
-      transform: scale(.5);
-      transition: opacity .25s ease, transform .75s ease, visibility .25s;
-    }
-
-    @media (max-width: 700px) {
-      .site-header { gap: 1.5rem; padding: 2rem 1rem; }
-      .main-nav { gap: .5rem; }
-      .main-nav a { min-width: 7rem; }
-      .hero { min-height: 22rem; }
-      .section { padding: 3.5rem 1.25rem; }
-      .about-layout, .project, .resume-layout, .contact-layout {
-        grid-template-columns: 1fr;
-        gap: 2rem;
-      }
-      .projects-section { padding: 3.5rem 0 0; }
-      .project { padding: 3rem 1.25rem; }
-      .project-image-link { order: -1; }
-      .project-image { height: auto; max-height: 25rem; }
-      .about-photo { max-width: 20rem; }
-      .resume-image, .contact-image { max-height: 22rem; }
-    }
-  </style>
-  <noscript><style>body.is-loading > header, body.is-loading > main { opacity: 1; }</style></noscript>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
+<body>
+    <div class="desktop" id="desktop">
+        <div class="desktop-pattern" aria-hidden="true"></div>
 
-<body class="is-loading">
-  <header class="site-header" id="home">
-    <a href="#home" aria-label="Return to home">
-      <img class="logo" src="cinnamotz logo.png" alt="Cinnamotz logo">
-    </a>
-    <nav class="main-nav" aria-label="Main navigation">
-      <a href="#home">Home</a>
-      <a href="#about">About</a>
-      <a href="#projects">Projects</a>
-      <a href="#resume">Resume</a>
-      <a href="https://cinnamotz.github.io/portfolio/4020e/index.html">4020e</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
+        <header class="top-menu">
+            <div class="top-brand"><span class="pixel-heart">♥</span> CHASE.EXE</div>
 
-  <main>
-    <section class="hero" aria-labelledby="intro-title">
-      <h1 class="script-title" id="intro-title"><strong>C</strong>hase <strong>L</strong>in</h1>
-      <p class="subtitle">“Management Information Systems + New Media Certificate @ University of Georgia”</p>
-    </section>
+            <nav class="top-links" aria-label="Desktop menu">
+                <button type="button" data-open="welcome">File</button>
+                <button type="button" data-open="about">Edit</button>
+                <button type="button" data-open="portfolio">View</button>
+                <button type="button" data-open="favorites">Favorites</button>
+                <button type="button" data-open="contact">Tools</button>
+                <button type="button" data-open="help">Help</button>
+            </nav>
 
-    <section class="section" id="about">
-      <div class="about-layout">
-        <img class="about-photo" src="bigMe.png" alt="Portrait of Chase">
-        <div class="bio">
-          <p><mark>BIOGRAPHY</mark></p>
-          <p><strong>❛</strong> <em>I'm a 4th-year student, pursuing a Bachelor of Business Administration in Management Information Systems, with an emphasis in Data Analytics, and a certificate in New Media Studies.</em> <strong>❜</strong></p>
-          <p><strong>❛</strong> <em>In my spare time, I love journaling, playing video games, and listening to music.</em> <strong>❜</strong></p>
-          <ul class="favorites">
-            <li><mark>currently playing.</mark> Pokemon Pokopia and Resident Evil 4 Remake!</li>
-            <li><mark>top albums.</mark> Stray Kids - ATE, MICO - When the Lights Turn On, ONE OK ROCK - Detox</li>
-            <li><mark>favorite series.</mark> Villains are Destined to Die - GAOL, Apothecary Diaries - Natsu Hyuga</li>
-          </ul>
+            <div class="top-status">
+                <span aria-hidden="true">◖))</span>
+                <span id="top-clock">9:41 PM</span>
+            </div>
+        </header>
+
+        <div class="spotify-widget" id="spotify-widget">
+            <div class="spotify-widget-header">
+                <span>♫ NOW PLAYING</span>
+                <button type="button" class="spotify-toggle" id="spotify-toggle" aria-label="Minimize Spotify player">−</button>
+            </div>
+
+            <div class="spotify-widget-content" id="spotify-content">
+                <iframe
+                    src="https://open.spotify.com/embed/playlist/4V3Jn6G4NrIBXcVMEZVqrX"
+                    width="100%"
+                    height="152"
+                    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                    loading="lazy"
+                    title="Spotify playlist">
+                </iframe>
+            </div>
         </div>
-      </div>
-    </section>
 
-    <section class="section projects-section" id="projects">
-      <h2 class="section-heading"><strong>P</strong>rojects</h2>
-      <p class="section-subtitle">Design and Data Analysis <br> Click on the image to see more details</p>
+        <aside class="desktop-icons" aria-label="Desktop shortcuts">
+            <button class="desktop-icon" data-open="computer">
+                <span class="desktop-icon-art computer-art">▣</span>
+                <span>My Computer</span>
+            </button>
 
-      <article class="project">
-        <div>
-          <h3><strong>C</strong>lassic <strong>C</strong>ity<br><strong>G</strong>uide</h3>
-          <p>Classic City Guide is a high-fidelity mobile app prototype designed for visitors exploring Athens, Georgia. Built in Figma as part of a UX design course at the University of Georgia, the app features curated restaurant and hotel recommendations with a clean, intuitive browsing experience designed around the needs of first-time visitors to the Classic City. The project demonstrates a full end-to-end design process — from initial wireframing and component system development through interactive prototyping and usability testing with real users.</p>
+            <button class="desktop-icon" data-open="about">
+                <span class="desktop-icon-art folder-art">♥</span>
+                <span>About Me</span>
+            </button>
+
+            <button class="desktop-icon" data-open="portfolio">
+                <span class="desktop-icon-art folder-art">✿</span>
+                <span>Portfolio</span>
+            </button>
+
+            <button class="desktop-icon" data-open="resume">
+                <span class="desktop-icon-art document-art">▤</span>
+                <span>Resume</span>
+            </button>
+
+            <button class="desktop-icon" data-open="contact">
+                <span class="desktop-icon-art mail-art">✉</span>
+                <span>E-mail</span>
+            </button>
+
+            <button class="desktop-icon" data-open="favorites">
+                <span class="desktop-icon-art game-art">♥</span>
+                <span>Favorites</span>
+            </button>
+
+            <button class="desktop-icon" data-open="recycle">
+                <span class="desktop-icon-art recycle-art">♻</span>
+                <span>Recycle Bin</span>
+            </button>
+        </aside>
+
+        <main class="window-area" id="window-area" aria-label="Open desktop windows">
+
+            <section class="window welcome-window" data-window="welcome" aria-labelledby="welcome-title">
+                <div class="title-bar">
+                    <div class="window-title" id="welcome-title"><span>♥</span> Welcome.exe</div>
+                    <div class="window-controls">
+                        <button class="window-control minimize" data-action="minimize" aria-label="Minimize">_</button>
+                        <button class="window-control maximize" data-action="maximize" aria-label="Maximize">□</button>
+                        <button class="window-control close" data-action="close" aria-label="Close">×</button>
+                    </div>
+                </div>
+
+                <div class="window-content welcome-content">
+                    <div class="welcome-art">
+                        <img src="assets/images/welcome-photo.jpg" alt="A picture of Chase" class="welcome-photo">
+                        <div class="welcome-caption">A LITTLE CORNER OF THE INTERNET</div>
+                    </div>
+
+                    <div class="welcome-copy">
+                        <p class="eyebrow">SYSTEM ONLINE · USER DETECTED</p>
+                        <h1>Hello, I'm Chase! <span>♡</span></h1>
+                        <p class="welcome-role">MIS STUDENT · DESIGNER · CREATIVE THINKER</p>
+                        <div class="dotted-rule"></div>
+                        <p>Welcome to my little corner of the internet. Feel free to open a folder and look around!</p>
+                        <button class="retro-button" data-open="portfolio">Explore my work <span>➜</span></button>
+                    </div>
+                </div>
+
+                <div class="window-status"><span>Welcome to CHASE.EXE</span><span>1 item</span></div>
+            </section>
+
+            <section class="window about-window" data-window="about" aria-labelledby="about-title" hidden>
+                <div class="title-bar">
+                    <div class="window-title" id="about-title"><span>▣</span> About Me</div>
+                    <div class="window-controls">
+                        <button class="window-control minimize" data-action="minimize" aria-label="Minimize">_</button>
+                        <button class="window-control maximize" data-action="maximize" aria-label="Maximize">□</button>
+                        <button class="window-control close" data-action="close" aria-label="Close">×</button>
+                    </div>
+                </div>
+
+                <div class="window-menu">
+                    <span>File</span><span>Edit</span><span>View</span><span>Help</span>
+                </div>
+
+                <div class="window-content about-content">
+                    <div class="about-photo-frame">
+                        <img src="assets/images/bigMe.png" alt="Portrait of Chase" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
+                        <p>USER PROFILE · CHASE LIN</p>
+                    </div>
+
+                    <div class="about-text">
+                        <div class="tab-row">
+                            <button class="content-tab active" data-tab="bio">Biography</button>
+                            <button class="content-tab" data-tab="interests">Interests</button>
+                            <button class="content-tab" data-tab="skills">Skills</button>
+                        </div>
+
+                        <div class="tab-panel active" data-panel="bio">
+                            <p><mark>BIOGRAPHY</mark></p>
+                            <p>I'm a fourth-year student pursuing a Bachelor of Business Administration in Management Information Systems, with an emphasis in Data Analytics, and a certificate in New Media Studies at the University of Georgia.</p>
+                            <p>I'm interested in the ways data, technology, and design can come together to make information more useful and accessible.</p>
+                        </div>
+
+                        <div class="tab-panel" data-panel="interests">
+                            <p><mark>WHEN I'M OFFLINE</mark></p>
+                            <ul>
+                                <li>Journaling, crafting, and collage-making</li>
+                                <li>Video games — especially Resident Evil, The Legend of Zelda, and Pokemon</li>
+                                <li>K-pop and collecting Stray Kids photocards</li>
+                                <li>Cats, tea, and photobooths</li>
+                            </ul>
+                            <p class="tiny-note">A few favorite things from my corner of the internet.</p>
+                        </div>
+
+                        <div class="tab-panel" data-panel="skills">
+                            <p><mark>TOOLS IN MY TOOLBOX</mark></p>
+                            <div class="skill-list">
+                                <span>Python</span>
+                                <span>Excel</span>
+                                <span>JMP Pro</span>
+                                <span>Tableau</span>
+                                <span>HTML</span>
+                                <span>CSS</span>
+                                <span>JavaScript</span>
+                                <span>Figma</span>
+                                <span>PowerPoint</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <section class="about-gallery">
+                        <div class="about-gallery-heading">
+                            <span class="about-gallery-icon">📁</span>
+                            <div>
+                                <h2>MY PICTURES</h2>
+                                <p>A few little moments worth keeping ♡</p>
+                            </div>
+                        </div>
+
+                        <div class="about-photo-grid">
+                            <figure class="about-photo" tabindex="0">
+                                <img src="assets/images/photo-01.jpg" alt="A photo with friends">
+                                <figcaption>K-Pop events with my friends!</figcaption>
+                            </figure>
+
+                            <figure class="about-photo" tabindex="0">
+                                <img src="assets/images/photo-02.jpg" alt="A photo with friends">
+                                <figcaption>Stray Kids Live Concert Movie! My favorite Kpop group !!!</figcaption>
+                            </figure>
+
+                            <figure class="about-photo" tabindex="0">
+                                <img src="assets/images/photo-03.jpg" alt="A photo with friends">
+                                <figcaption>Food and Oshikatsu-A way to celebrate your favorite idols and characters! ✿</figcaption>
+                            </figure>
+
+                            <figure class="about-photo" tabindex="0">
+                                <img src="assets/images/photo-04.jpg" alt="A photo with friends">
+                                <figcaption>Big fan of Greek Mythology!</figcaption>
+                            </figure>
+
+                            <figure class="about-photo" tabindex="0">
+                                <img src="assets/images/photo-05.jpg" alt="A photo with friends">
+                                <figcaption>My friends and family in AASA ♡</figcaption>
+                            </figure>
+
+                            <figure class="about-photo" tabindex="0">
+                                <img src="assets/images/photo-06.jpg" alt="A photo with friends">
+                                <figcaption>Support local artists!</figcaption>
+                            </figure>
+
+                            <figure class="about-photo" tabindex="0">
+                                <img src="assets/images/photo-07.jpg" alt="A photo with friends">
+                                <figcaption>Japanese food! I love salmon donburi ♡</figcaption>
+                            </figure>
+
+                            <figure class="about-photo" tabindex="0">
+                                <img src="assets/images/photo-08.jpg" alt="A photo with friends">
+                                <figcaption>Eeveelutions on my birthday!</figcaption>
+                            </figure>
+
+                            <figure class="about-photo" tabindex="0">
+                                <img src="assets/images/photo-09.jpg" alt="A photo with friends">
+                                <figcaption>Iron Lung by Markiplier! He's my favorite Youtube creator >:D</figcaption>
+                            </figure>
+
+                            <figure class="about-photo" tabindex="0">
+                                <img src="assets/images/photo-10.jpg" alt="A photo with friends">
+                                <figcaption>First time at Buc-ee's!</figcaption>
+                            </figure>
+
+                            <figure class="about-photo" tabindex="0">
+                                <img src="assets/images/photo-11.jpg" alt="A photo with friends">
+                                <figcaption>I love going to concerts and listening to live music!</figcaption>
+                            </figure>
+
+                            <figure class="about-photo" tabindex="0">
+                                <img src="assets/images/photo-12.jpg" alt="A photo with friends">
+                                <figcaption>A Lunar New Year shrine in Taiwan! My first time experiencing New Year traditions in my parent's home country.</figcaption>
+                            </figure>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="window-status"><span>Profile: Chase Lin</span><span>3 tabs</span></div>
+            </section>
+
+            <section class="window portfolio-window" data-window="portfolio" aria-labelledby="portfolio-title" hidden>
+                <div class="title-bar">
+                    <div class="window-title" id="portfolio-title"><span>📁</span> Portfolio Explorer</div>
+                    <div class="window-controls">
+                        <button class="window-control minimize" data-action="minimize" aria-label="Minimize">_</button>
+                        <button class="window-control maximize" data-action="maximize" aria-label="Maximize">□</button>
+                        <button class="window-control close" data-action="close" aria-label="Close">×</button>
+                    </div>
+                </div>
+
+                <div class="window-menu">
+                    <span>File</span><span>Edit</span><span>View</span><span>Favorites</span><span>Tools</span><span>Help</span>
+                </div>
+
+                <div class="toolbar">
+                    <span>◀ Back</span><span>▶ Forward</span><span>⬆ Up</span><span>⌕ Search</span>
+                </div>
+
+                <div class="address-bar">
+                    <span>Address</span>
+                    <code>C:\CHASE\PORTFOLIO\PROJECTS\</code>
+                    <span>↻ Go</span>
+                </div>
+
+                <div class="window-content explorer-content">
+                    <button class="project-file" data-project="classic-city">
+                        <span class="file-art folder-art">✿</span>
+                        <strong>01. CLASSIC CITY GUIDE</strong>
+                        <small>UX / UI DESIGN</small>
+                    </button>
+
+                    <button class="project-file" data-project="imaginex">
+                        <span class="file-art folder-art">▥</span>
+                        <strong>02. BUSINESS PROCESS</strong>
+                        <small>PROCESS TRANSFORMATION</small>
+                    </button>
+
+                    <button class="project-file" data-project="hate-crime">
+                        <span class="file-art folder-art">▦</span>
+                        <strong>03. HATE CRIME ANALYSIS</strong>
+                        <small>DATA ANALYTICS</small>
+                    </button>
+
+                    <button class="project-file" data-project="re-archives">
+                        <span class="file-art folder-art">☣</span>
+                        <strong>04. R.E. ARCHIVES</strong>
+                        <small>WEB DEVELOPMENT</small>
+                    </button>
+
+                    <button class="project-file" data-open="4020e">
+                        <span class="file-art document-art">⌘</span>
+                        <strong>05. NMIX 4020E</strong>
+                        <small>COURSE PORTFOLIO ↗</small>
+                    </button>
+                </div>
+
+                <div class="window-status"><span>5 objects</span><span>My Projects</span></div>
+            </section>
+
+            <section class="window resume-window" data-window="resume" aria-labelledby="resume-title" hidden>
+                <div class="title-bar">
+                    <div class="window-title" id="resume-title"><span>▤</span> Resume.txt</div>
+                    <div class="window-controls">
+                        <button class="window-control minimize" data-action="minimize" aria-label="Minimize">_</button>
+                        <button class="window-control maximize" data-action="maximize" aria-label="Maximize">□</button>
+                        <button class="window-control close" data-action="close" aria-label="Close">×</button>
+                    </div>
+                </div>
+
+                <div class="window-menu">
+                    <span>File</span><span>Edit</span><span>Format</span><span>View</span><span>Help</span>
+                </div>
+
+                <div class="window-content resume-content">
+                    <div class="resume-paper">
+                        <p class="resume-name">CHASE LIN</p>
+                        <p class="resume-meta">BBA MANAGEMENT INFORMATION SYSTEMS · UNIVERSITY OF GEORGIA</p>
+                        <hr>
+
+                        <h3>EDUCATION</h3>
+                        <p><strong>University of Georgia — Terry College of Business</strong><br>BBA, Management Information Systems · Concentration: Data Analysis<br>Certificates: New Media Studies, Lean Six Sigma Yellow Belt, Arch Ready Career Impact</p>
+
+                        <h3>EXPERIENCE & SELECTED WORK</h3>
+                        <p><strong>Everel America</strong> — Website redesign, product marketing, and digital strategy.</p>
+                        <p><strong>UGA Pride Center</strong> — Graphic design and digital communications.</p>
+                        <p><strong>ImagineX</strong> — Business process transformation and AI-readiness consulting.</p>
+                        <p><strong>Selected Projects</strong> — Tableau data analysis and SQL database development.</p>
+
+                        <h3>LEADERSHIP & INVOLVEMENT</h3>
+                        <p><strong>QStone</strong> — Treasurer.</p>
+                        <p><strong>Asian American Student Association</strong> — Tech Committee Head and Skit Director.</p>
+                        <p><strong>UGA Student Technology Fee Advisory Committee</strong> — Student Representative.</p>
+
+                        <h3>TOOLS</h3>
+                        <p>Python · SQL · Tableau · Excel · Figma · HTML · CSS · JavaScript · PowerPoint</p>
+                        <p class="resume-footnote">For a complete and current version, use the PDF download below.</p>
+                    </div>
+
+                    <a class="retro-button" href="assets/documents/Chase-Lin-Resume.pdf" target="_blank" rel="noopener">Open / download PDF ↗</a>
+                </div>
+
+                <div class="window-status"><span>Text document</span><span>Read only</span></div>
+            </section>
+
+            <section class="window contact-window" data-window="contact" aria-labelledby="contact-title" hidden>
+                <div class="title-bar">
+                    <div class="window-title" id="contact-title"><span>✉</span> E-mail — Contact</div>
+                    <div class="window-controls">
+                        <button class="window-control minimize" data-action="minimize" aria-label="Minimize">_</button>
+                        <button class="window-control maximize" data-action="maximize" aria-label="Maximize">□</button>
+                        <button class="window-control close" data-action="close" aria-label="Close">×</button>
+                    </div>
+                </div>
+
+                <div class="window-menu"><span>Message</span><span>Options</span><span>Help</span></div>
+
+                <div class="window-content contact-content">
+                    <div class="mail-stamp">♡</div>
+                    <p class="eyebrow">LET'S GET IN TOUCH</p>
+                    <h2>Have a project in mind?</h2>
+                    <p>I'd love to hear from you. Send me a message or find me around the internet.</p>
+                    <a class="retro-button" href="mailto:claire.lin2945@gmail.com">Compose e-mail ↗</a>
+
+                    <div class="social-links">
+                        <a href="https://www.linkedin.com/in/chase-lin-uga/" aria-label="LinkedIn profile">LinkedIn</a>
+                        <a href="https://github.com/cinnamotz" aria-label="GitHub profile">GitHub</a>
+                    </div>
+                </div>
+
+                <div class="window-status"><span>Ready</span><span>1 message</span></div>
+            </section>
+
+            <section class="window favorites-window" data-window="favorites" aria-labelledby="favorites-title" hidden>
+                <div class="title-bar">
+                    <div class="window-title" id="favorites-title"><span>♥</span> Favorites.wpl</div>
+                    <div class="window-controls">
+                        <button class="window-control minimize" data-action="minimize" aria-label="Minimize">_</button>
+                        <button class="window-control maximize" data-action="maximize" aria-label="Maximize">□</button>
+                        <button class="window-control close" data-action="close" aria-label="Close">×</button>
+                    </div>
+                </div>
+
+                <div class="window-content favorites-content">
+                    <h2>Little things I love ♡</h2>
+
+                    <div class="favorite-grid">
+                        <div><span>🎮</span><strong>GAMES</strong><small>Resident Evil · Zelda</small></div>
+                        <div><span>🎧</span><strong>MUSIC</strong><small>Stray Kids · MICO · ONE OK ROCK</small></div>
+                        <div><span>📓</span><strong>HOBBIES</strong><small>Journaling · Collage</small></div>
+                        <div><span>🐈</span><strong>SOFT SPOTS</strong><small>Cats · Coffee · Bubble tea</small></div>
+                    </div>
+
+                    <div class="playlist">
+                        <p class="eyebrow">NOW PLAYING — PERSONAL MIX</p>
+                        <ol>
+                            <li>Stray Kids — ATE</li>
+                            <li>MICO — When the Lights Turn On</li>
+                            <li>ONE OK ROCK — DETOX</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="window-status"><span>4 favorites</span><span>♡</span></div>
+            </section>
+
+            <section class="window computer-window" data-window="computer" aria-labelledby="computer-title" hidden>
+                <div class="title-bar">
+                    <div class="window-title" id="computer-title"><span>▣</span> My Computer</div>
+                    <div class="window-controls">
+                        <button class="window-control minimize" data-action="minimize" aria-label="Minimize">_</button>
+                        <button class="window-control maximize" data-action="maximize" aria-label="Maximize">□</button>
+                        <button class="window-control close" data-action="close" aria-label="Close">×</button>
+                    </div>
+                </div>
+
+                <div class="window-content computer-content">
+                    <div class="computer-row">
+                        <span>▣</span>
+                        <div><strong>Local Disk (C:)</strong><small>CHASE.EXE personal archive</small></div>
+                    </div>
+
+                    <div class="computer-row">
+                        <span>🌐</span>
+                        <div><strong>Internet</strong><small>A little corner of the web</small></div>
+                    </div>
+
+                    <div class="computer-row">
+                        <span>📁</span>
+                        <div><strong>My Projects</strong><small>3 featured projects</small></div>
+                        <button data-open="portfolio">Open</button>
+                    </div>
+                </div>
+
+                <div class="window-status"><span>3 objects</span><span>System folder</span></div>
+            </section>
+
+            <section class="window help-window" data-window="help" aria-labelledby="help-title">
+                <div class="title-bar">
+                    <div class="window-title" id="help-title"><span>?</span> Help Center</div>
+                    <div class="window-controls">
+                        <button class="window-control minimize" data-action="minimize" aria-label="Minimize">_</button>
+                        <button class="window-control maximize" data-action="maximize" aria-label="Maximize">□</button>
+                        <button class="window-control close" data-action="close" aria-label="Close">×</button>
+                    </div>
+                </div>
+
+                <div class="window-content help-content">
+                    <h2>How to use this desktop</h2>
+                    <p><strong>Double-click</strong> a desktop icon to open a window.</p>
+                    <p><strong>Drag</strong> a title bar to move a window around.</p>
+                    <p><strong>Minimize</strong> a window to keep it in the taskbar.</p>
+                    <p><strong>Maximize</strong> a window to fill the desktop.</p>
+                    <p><strong>Close</strong> a window when you're finished.</p>
+                    <p>Use the Start menu or taskbar to find your way around. Have fun exploring!</p>
+                </div>
+
+                <div class="window-status"><span>CHASE.EXE Help</span><span>v1.0</span></div>
+            </section>
+
+            <section class="window recycle-window" data-window="recycle" aria-labelledby="recycle-title" hidden>
+                <div class="title-bar">
+                    <div class="window-title" id="recycle-title"><span>♻</span> Recycle Bin</div>
+                    <div class="window-controls">
+                        <button class="window-control minimize" data-action="minimize" aria-label="Minimize">_</button>
+                        <button class="window-control maximize" data-action="maximize" aria-label="Maximize">□</button>
+                        <button class="window-control close" data-action="close" aria-label="Close">×</button>
+                    </div>
+                </div>
+
+                <div class="window-content recycle-content">
+                    <span>♡</span>
+                    <p>The Recycle Bin is empty.</p>
+                    <small>Nothing to see here... for now.</small>
+                </div>
+
+                <div class="window-status"><span>0 objects</span><span>Recycle Bin</span></div>
+            </section>
+        </main>
+
+        <footer class="taskbar">
+            <button class="start-button" id="start-button" aria-expanded="false"><span>▦</span> Start</button>
+            <div class="taskbar-divider"></div>
+
+            <div class="quick-launch">
+                <button data-open="portfolio" aria-label="Open portfolio">📁</button>
+                <button data-open="contact" aria-label="Open e-mail">✉</button>
+            </div>
+
+            <div class="taskbar-windows" id="taskbar-windows"></div>
+
+            <div class="system-tray">
+                <span>◖))</span>
+                <span id="bottom-clock">9:41 PM</span>
+            </div>
+        </footer>
+
+        <div class="start-menu" id="start-menu" hidden>
+            <div class="start-side"><span>CHASE.EXE</span></div>
+
+            <div class="start-menu-items">
+                <button data-open="welcome"><span>♥</span> Welcome</button>
+                <button data-open="about"><span>👤</span> About Me</button>
+                <button data-open="portfolio"><span>📁</span> Portfolio Explorer</button>
+                <button data-open="resume"><span>▤</span> Resume</button>
+                <button data-open="favorites"><span>♫</span> Favorites</button>
+                <button data-open="contact"><span>✉</span> Contact</button>
+                <div class="start-menu-divider"></div>
+                <button data-open="help"><span>?</span> Help</button>
+            </div>
         </div>
-        <a class="project-image-link" href="Classic_City_Guide_Presentation_v2.pdf" target="_blank" rel="noopener">
-          <img class="project-image" src="ClassicCityGuide.png" alt="Classic City Guide app prototype">
-        </a>
-      </article>
 
-      <article class="project">
-        <a class="project-image-link" href="imaginex_consulting_deliverable.pdf" target="_blank" rel="noopener">
-          <img class="project-image" src="ImagineX Transformation.png" alt="ImagineX slide deck cover">
-        </a>
-        <div>
-          <h3><strong>B</strong>usiness <strong>P</strong>rocess<br><strong>T</strong>ransformation</h3>
-          <p>ImagineX came to us with 11 disconnected repositories, no single source of truth, and a staffing process that cost $137.67 in senior leadership time every time someone needed to find a qualified candidate. Our team mapped the operational breakdown, quantified the cost, and proposed an AI-Readiness SSOT Dashboard built on an API orchestration layer and a tiered skills model. We presented directly to the client board, who adopted our recommendation to hire interns to build and maintain the infrastructure — projecting $14,640 in annual savings and a 70%+ reduction in staffing search costs.</p>
+        <div class="toast" id="toast" role="status" aria-live="polite">Welcome to CHASE.EXE ♡</div>
+    </div>
+
+    <template id="project-template">
+        <div class="project-detail">
+            <p class="eyebrow project-category"></p>
+            <h2 class="project-heading"></h2>
+            <img class="project-detail-image" alt="">
+            <p class="project-description"></p>
+            <div class="project-extra"></div>
         </div>
-      </article>
-
-      <article class="project">
-        <div>
-          <h3><strong>H</strong>ate <strong>C</strong>rime<br><strong>A</strong>nalysis</h3>
-          <p>Using 4,000+ NYPD hate crime records from Data.gov, we built a Tableau dashboard analyzing hate crime patterns across NYC's five boroughs from 2019–2024. Key findings included a post-COVID surge peaking in 2024, a 43% rise in Anti-Jewish bias complaints, and a 60–70% citywide enforcement gap — with Anti-Jewish crimes carrying the lowest arrest rates (29–40%) despite being the most frequently reported category, a paradox driven by the nature of the offenses themselves (vandalism and harassment vs. physical confrontation).</p>
-        </div>
-        <a class="project-image-link" href="https://github.com/cinnamotz/mist4610gp2" target="_blank" rel="noopener">
-          <img class="project-image" src="NYPDHateCrimes.png" alt="NYPD hate crime analysis Tableau dashboard">
-        </a>
-      </article>
-
-      <article class="project">
-        <a class="project-image-link" href="https://medium.com/@chase.lin0813/r-e-archives-interactive-database-design-development-case-study-21b1a9373c23?sharedUserId=chase.lin0813" target="_blank" rel="noopener">
-          <img class="project-image" src="R.E Archives Intelligence Database.png" alt="R.E. Archives website prototype">
-        </a>
-        <div>
-          <h3><strong>R</strong>E.<strong>A</strong>rchives</h3>
-          <p>R.E. Archives is an interactive character and game database designed to centralize information from the Resident Evil franchise into one organized digital archive. Using HTML5, CSS, JavaScript, and Vue.js, I developed an interface that allows users to explore character profiles, relationships, organizational affiliations, chronological events, and game appearances through an interactive and visually cohesive experience.</p>
-        </div>
-      </article>
-    </section>
-
-    <section class="section" id="resume">
-      <div class="resume-layout">
-        <img class="resume-image" src="resume.png" alt="Resume preview">
-        <div class="resume-content">
-          <h2 class="section-heading"><strong>R</strong>esume</h2>
-          <a class="button" href="resume.pdf" target="_blank" rel="noopener">Download</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="contact">
-      <div class="contact-layout">
-        <div class="contact-content">
-          <h2 class="section-heading"><strong>C</strong>ontact</h2>
-          <p class="section-subtitle">Check out my other socials and reach out!</p>
-          <a class="button" href="mailto:claire.lin2945@gmail.com">Get in touch</a>
-          <div class="social-links">
-            <a href="https://www.instagram.com/chase.linnaeus/" aria-label="Instagram">Instagram</a>
-            <a href="https://www.linkedin.com/in/chase-lin-uga/" aria-label="LinkedIn">LinkedIn</a>
-          </div>
-        </div>
-        <img class="contact-image" src="favicon.png" alt="Portfolio icon">
-      </div>
-    </section>
-  </main>
-  <script>
-    (function() {
-      const body = document.body;
-
-      const loader = document.createElement('div');
-      loader.id = 'loader';
-      body.appendChild(loader);
-
-      const loaderTimeout = setTimeout(() => {
-        body.classList.add('with-loader');
-      }, 500);
-
-      window.addEventListener('load', () => {
-        setTimeout(() => {
-          clearTimeout(loaderTimeout);
-          body.classList.remove('is-loading');
-          body.classList.add('is-playing');
-
-          setTimeout(() => {
-            body.classList.remove('with-loader', 'is-playing');
-            body.classList.add('is-ready');
-
-            setTimeout(() => loader.remove(), 1000);
-          }, 250);
-        }, 100);
-      });
-
-      const ANIMATION_SPEED = 1000;
-      const VIEWPORT_MARGIN = 0.25;
-
-      const TRIGGER_BLOCKS = '.site-header, .hero, .about-layout, article, .resume-layout, .contact-layout';
-
-      const effects = {
-        'fade-up': (distance) => 'translateY(' + distance + 'rem)',
-        'fade-left': (distance) => 'translateX(' + distance + 'rem)',
-        'fade-right': (distance) => 'translateX(' + (-distance) + 'rem)'
-      };
-
-      const animations = [
-        {
-          selector: '.script-title, .section-heading, .project h3',
-          effect: 'fade-up',
-          intensity: 5,
-          delay: 0
-        },
-        {
-          selector: '.subtitle, .section-subtitle, .bio, .project p',
-          effect: 'fade-up',
-          intensity: 3,
-          delay: 125
-        },
-        {
-          selector: '.logo, .about-photo, .project-image, .contact-image',
-          effect: 'fade-left',
-          intensity: 10,
-          delay: 0
-        },
-        {
-          selector: '.resume-image',
-          effect: 'fade-right',
-          intensity: 10,
-          delay: 0
-        },
-        {
-          selector: '.main-nav, .button',
-          effect: 'fade-up',
-          intensity: 1,
-          delay: 250
-        },
-        {
-          selector: '.social-links',
-          effect: 'fade-up',
-          intensity: 3,
-          delay: 250,
-          stagger: 125,
-          staggerSelector: ':scope > a'
-        }
-      ];
-
-      const pending = [];
-
-      animations.forEach((animation) => {
-        const distance = ((animation.intensity / 10) * 1.75 + 0.25) * 1.5;
-        const hiddenTransform = effects[animation.effect](distance);
-
-        document.querySelectorAll(animation.selector).forEach((element) => {
-          const targets = animation.staggerSelector
-            ? Array.from(element.querySelectorAll(animation.staggerSelector))
-            : [element];
-
-          targets.forEach((target) => {
-            target.style.opacity = 0;
-            target.style.transform = hiddenTransform;
-          });
-
-          pending.push({
-            animation: animation,
-            targets: targets,
-            trigger: element.closest(TRIGGER_BLOCKS) || element
-          });
-        });
-      });
-
-      const isInView = (trigger) => {
-        if (trigger.offsetParent === null && getComputedStyle(trigger).position !== 'fixed') {
-          return false;
-        }
-
-        const height = document.documentElement.clientHeight;
-        const top = window.scrollY;
-        const bottom = top + height;
-        const margin = height * VIEWPORT_MARGIN;
-
-        const bounds = trigger.getBoundingClientRect();
-        const elementTop = top + Math.floor(bounds.top);
-        const elementBottom = elementTop + bounds.height;
-
-        let visibleTop = top + margin;
-        let visibleBottom = bottom - margin;
-
-        if (Math.floor(top) <= margin) {
-          visibleTop = top;
-        }
-
-        if (Math.ceil(bottom) >= document.body.scrollHeight - margin) {
-          visibleBottom = bottom;
-        }
-
-        return elementBottom >= visibleTop && elementTop <= visibleBottom;
-      };
-
-      const play = (target, animation, staggerDelay) => {
-        const delay = (animation.delay + staggerDelay) / 1000;
-        const duration = ANIMATION_SPEED / 1000;
-
-        target.style.setProperty('backface-visibility', 'hidden');
-        target.style.transition = 'opacity ' + duration + 's ease ' + delay + 's, transform ' + duration + 's ease ' + delay + 's';
-        target.style.opacity = 1;
-        target.style.transform = 'none';
-
-        setTimeout(() => {
-          target.style.removeProperty('backface-visibility');
-          target.style.removeProperty('transition');
-          target.style.removeProperty('transform');
-          target.style.removeProperty('opacity');
-        }, (ANIMATION_SPEED + animation.delay + staggerDelay) * 2);
-      };
-
-      const playVisibleAnimations = () => {
-        pending.slice().forEach((item) => {
-          if (!isInView(item.trigger)) {
-            return;
-          }
-
-          pending.splice(pending.indexOf(item), 1);
-
-          item.targets.forEach((target, index) => {
-            play(target, item.animation, index * (item.animation.stagger || 0));
-          });
-        });
-      };
-
-      window.addEventListener('load', playVisibleAnimations);
-      window.addEventListener('resize', playVisibleAnimations);
-      window.addEventListener('scroll', playVisibleAnimations);
-    })();
-  </script>
+    </template>
 </body>
 </html>
