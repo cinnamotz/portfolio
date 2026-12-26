@@ -3,15 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Chase Lin's personal portfolio — a little corner of the internet.">
+    <meta name="description" content="Chase Lin's Personal Website — a corner of the internet.">
     <meta name="theme-color" content="#b9d3ee">
-    <link rel="icon" href="assets/images/favicon.png" type="image/x-icon">
-    <title>CHASE.EXE — Personal Portfolio</title>
-
+    <title>CHASE.EXE — Chase's Portfolio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Anonymous+Pro:wght@400;700&family=DM+Mono:wght@400;500&family=Pixelify+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
@@ -20,106 +17,73 @@
         <div class="desktop-pattern" aria-hidden="true"></div>
 
         <header class="top-menu">
-            <div class="top-brand"><span class="pixel-heart">♥</span> CHASE.EXE</div>
-
+            <div class="top-brand"><span class="pixel-heart">♡</span> CHASE.EXE</div>
             <nav class="top-links" aria-label="Desktop menu">
                 <button type="button" data-open="welcome">File</button>
                 <button type="button" data-open="about">Edit</button>
                 <button type="button" data-open="portfolio">View</button>
                 <button type="button" data-open="favorites">Favorites</button>
-                <button type="button" data-open="contact">Tools</button>
+                <button type="button" data-open="contact">Contact</button>
                 <button type="button" data-open="help">Help</button>
             </nav>
-
-            <div class="top-status">
-                <span aria-hidden="true">◖))</span>
-                <span id="top-clock">9:41 PM</span>
-            </div>
+            <div class="top-status"><span aria-hidden="true">◖))</span><span id="top-clock">9:41 PM</span></div>
         </header>
-
-        <div class="spotify-widget" id="spotify-widget">
-            <div class="spotify-widget-header">
-                <span>♫ NOW PLAYING</span>
-                <button type="button" class="spotify-toggle" id="spotify-toggle" aria-label="Minimize Spotify player">−</button>
-            </div>
-
-            <div class="spotify-widget-content" id="spotify-content">
-                <iframe
-                    src="https://open.spotify.com/embed/playlist/4V3Jn6G4NrIBXcVMEZVqrX"
-                    width="100%"
-                    height="152"
-                    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-                    loading="lazy"
-                    title="Spotify playlist">
-                </iframe>
-            </div>
-        </div>
 
         <aside class="desktop-icons" aria-label="Desktop shortcuts">
             <button class="desktop-icon" data-open="computer">
-                <span class="desktop-icon-art computer-art">▣</span>
-                <span>My Computer</span>
+                <span class="desktop-icon-art computer-art">▣</span><span>My Computer</span>
             </button>
-
             <button class="desktop-icon" data-open="about">
-                <span class="desktop-icon-art folder-art">♥</span>
-                <span>About Me</span>
+                <span class="desktop-icon-art folder-art">♡</span><span>About Me</span>
             </button>
-
             <button class="desktop-icon" data-open="portfolio">
-                <span class="desktop-icon-art folder-art">✿</span>
-                <span>Portfolio</span>
+                <span class="desktop-icon-art folder-art">✿</span><span>Projects</span>
             </button>
-
             <button class="desktop-icon" data-open="resume">
-                <span class="desktop-icon-art document-art">▤</span>
-                <span>Resume</span>
+                <span class="desktop-icon-art document-art">▤</span><span>Resume</span>
             </button>
-
             <button class="desktop-icon" data-open="contact">
-                <span class="desktop-icon-art mail-art">✉</span>
-                <span>E-mail</span>
+                <span class="desktop-icon-art mail-art">✉</span><span>Contact</span>
             </button>
-
             <button class="desktop-icon" data-open="favorites">
-                <span class="desktop-icon-art game-art">♥</span>
-                <span>Favorites</span>
+                <span class="desktop-icon-art game-art">♡</span><span>Favorites</span>
             </button>
-
-            <button class="desktop-icon" data-open="recycle">
-                <span class="desktop-icon-art recycle-art">♻</span>
-                <span>Recycle Bin</span>
+            <button class="desktop-icon" data-open="graphic-design">
+                <span class="desktop-icon-art folder-art">✧</span><span>Graphic Design</span>
             </button>
         </aside>
 
         <main class="window-area" id="window-area" aria-label="Open desktop windows">
-
             <section class="window welcome-window" data-window="welcome" aria-labelledby="welcome-title">
                 <div class="title-bar">
-                    <div class="window-title" id="welcome-title"><span>♥</span> Welcome.exe</div>
+                    <div class="window-title" id="welcome-title"><span>♡</span> Welcome.exe</div>
                     <div class="window-controls">
                         <button class="window-control minimize" data-action="minimize" aria-label="Minimize">_</button>
                         <button class="window-control maximize" data-action="maximize" aria-label="Maximize">□</button>
                         <button class="window-control close" data-action="close" aria-label="Close">×</button>
                     </div>
                 </div>
-
                 <div class="window-content welcome-content">
                     <div class="welcome-art">
-                        <img src="assets/images/welcome-photo.jpg" alt="A picture of Chase" class="welcome-photo">
-                        <div class="welcome-caption">A LITTLE CORNER OF THE INTERNET</div>
+                        <div class="welcome-photo-frame">
+                            <img src="assets/images/welcome-photo.jpg" alt="Portrait of Chase">
+                        </div>
+                        <div class="welcome-caption">Creativity and Chaos</div>
                     </div>
-
                     <div class="welcome-copy">
                         <p class="eyebrow">SYSTEM ONLINE · USER DETECTED</p>
                         <h1>Hello, I'm Chase! <span>♡</span></h1>
                         <p class="welcome-role">MIS STUDENT · DESIGNER · CREATIVE THINKER</p>
+                        <button class="image-zoom welcome-mobile-photo" type="button" data-image="assets/images/welcome-photo.jpg" data-alt="Chase Lin portrait" aria-label="Enlarge welcome portrait">
+                            <img src="assets/images/welcome-photo.jpg" alt="Portrait of Chase" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
+                            <span class="image-placeholder" hidden>YOUR PHOTO HERE ♡</span>
+                        </button>
                         <div class="dotted-rule"></div>
                         <p>Welcome to my little corner of the internet. Feel free to open a folder and look around!</p>
-                        <button class="retro-button" data-open="portfolio">Explore my work <span>➜</span></button>
+                        <button class="retro-button" data-open="portfolio">Explore my projects <span>➜</span></button>
+                        <button class="retro-button" data-open="about">Learn more about me <span>➜</span></button>
                     </div>
                 </div>
-
                 <div class="window-status"><span>Welcome to CHASE.EXE</span><span>1 item</span></div>
             </section>
 
@@ -132,190 +96,149 @@
                         <button class="window-control close" data-action="close" aria-label="Close">×</button>
                     </div>
                 </div>
-
-                <div class="window-menu">
-                    <span>File</span><span>Edit</span><span>View</span><span>Help</span>
-                </div>
-
+                <div class="window-menu"><span>File</span><span>Edit</span><span>View</span><span>Help</span></div>
                 <div class="window-content about-content">
-                    <div class="about-photo-frame">
-                        <img src="assets/images/bigMe.png" alt="Portrait of Chase" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
-                        <p>USER PROFILE · CHASE LIN</p>
-                    </div>
+                    <div class="about-side">
+                        <div class="about-photo-frame">
+                            <button class="image-zoom" type="button" data-image="assets/images/bigMe.png" data-alt="Chase Lin profile portrait" aria-label="Enlarge About Me portrait">
+                                <img src="assets/images/bigMe.png" alt="Portrait of Chase" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
+                                <span class="image-placeholder" hidden>YOUR<br>PHOTO<br>HERE ♡</span>
+                            </button>
+                            <p>USER PROFILE · CHASE LIN</p>
+                        </div>
 
+                        <div class="about-skills">
+                            <p class="eyebrow">TOOLS IN MY TOOLBOX</p>
+                            <div class="skill-list">
+                                <span>Python</span><span>Excel</span><span>JMP Pro</span><span>Tableau</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Figma</span><span>PowerPoint</span><span>Canva</span><span>SQL</span>
+                            </div>
+                            <p class="tiny-note">A snapshot, not an exhaustive list.</p>
+                        </div>
+
+                        <div class="about-actions">
+                            <button class="retro-button" type="button" data-open="resume">See my resume <span>➜</span></button>
+                            <button class="retro-button" type="button" data-open="contact">Contact me <span>➜</span></button>
+                        </div>
+                    </div>
                     <div class="about-text">
                         <div class="tab-row">
                             <button class="content-tab active" data-tab="bio">Biography</button>
                             <button class="content-tab" data-tab="interests">Interests</button>
-                            <button class="content-tab" data-tab="skills">Skills</button>
                         </div>
-
                         <div class="tab-panel active" data-panel="bio">
-                            <p><mark>BIOGRAPHY</mark></p>
-                            <p>I'm a fourth-year student pursuing a Bachelor of Business Administration in Management Information Systems, with an emphasis in Data Analytics, and a certificate in New Media Studies at the University of Georgia.</p>
-                            <p>I'm interested in the ways data, technology, and design can come together to make information more useful and accessible.</p>
+                            <p><mark>HELLO, I'M CHASE LIN!</mark></p>
+                            <p>I'm a 4th-year student at the University of Georgia, where I'm pursuing a degree in Management Information Systems with an emphasis in Data Analysis. I'm also a Taiwanese-American developer and designer who loves crafting, creating, and conceptualizing all things tech and design. While I'm learning the ropes of web development, I'm also exploring the intersection of creativity, technology, and user experience through coursework, personal projects, and experimentation.</p>
+                            <p>My interest in web development began when a friend introduced me to UI/UX design after I mentioned wanting a career in technology that would still allow me to express my creativity. That introduction opened my eyes to the possibility of combining my love for making cute and cool creations with the functionality of usable technology.</p>
+                            <p>Since then, I've enjoyed exploring the intersection of creativity, technology, and user experience through coursework, personal projects, and experimentation. I love bringing ideas to life, learning new tools, and finding ways to make technology both functional and fun!</p>
                         </div>
-
                         <div class="tab-panel" data-panel="interests">
                             <p><mark>WHEN I'M OFFLINE</mark></p>
                             <ul>
-                                <li>Journaling, crafting, and collage-making</li>
-                                <li>Video games — especially Resident Evil, The Legend of Zelda, and Pokemon</li>
-                                <li>K-pop and collecting Stray Kids photocards</li>
-                                <li>Cats, tea, and photobooths</li>
+                                <li>Journaling and collage-making</li>
+                                <li>Playing video games — especially Resident Evil, Pokémon, and The Legend of Zelda</li>
+                                <li>K-pop and collecting Stray Kids and PLAVE photocards</li>
+                                <li>Watching anime and reading manga — my favorites include Apothecary Diaries, Ace of the Diamond, and Haikyuu</li>
+                                <li>Cats, hot matcha, and bubble tea</li>
                             </ul>
                             <p class="tiny-note">A few favorite things from my corner of the internet.</p>
                         </div>
-
-                        <div class="tab-panel" data-panel="skills">
-                            <p><mark>TOOLS IN MY TOOLBOX</mark></p>
-                            <div class="skill-list">
-                                <span>Python</span>
-                                <span>Excel</span>
-                                <span>JMP Pro</span>
-                                <span>Tableau</span>
-                                <span>HTML</span>
-                                <span>CSS</span>
-                                <span>JavaScript</span>
-                                <span>Figma</span>
-                                <span>PowerPoint</span>
-                            </div>
-                        </div>
                     </div>
-
-                    <section class="about-gallery">
-                        <div class="about-gallery-heading">
-                            <span class="about-gallery-icon">📁</span>
-                            <div>
-                                <h2>MY PICTURES</h2>
-                                <p>A few little moments worth keeping ♡</p>
-                            </div>
+                    <section class="behind-scenes" aria-labelledby="behind-scenes-title">
+                        <div class="gallery-heading">
+                            <div><p class="eyebrow">LIFE OUTSIDE THE SCREEN</p><h2 id="behind-scenes-title">Behind the Scenes <span>♡</span></h2></div>
+                            <p>A collection of moments, places, and things that make me me.</p>
                         </div>
-
-                        <div class="about-photo-grid">
-                            <figure class="about-photo" tabindex="0">
-                                <img src="assets/images/photo-01.jpg" alt="A photo with friends">
-                                <figcaption>K-Pop events with my friends!</figcaption>
-                            </figure>
-
-                            <figure class="about-photo" tabindex="0">
-                                <img src="assets/images/photo-02.jpg" alt="A photo with friends">
-                                <figcaption>Stray Kids Live Concert Movie! My favorite Kpop group !!!</figcaption>
-                            </figure>
-
-                            <figure class="about-photo" tabindex="0">
-                                <img src="assets/images/photo-03.jpg" alt="A photo with friends">
-                                <figcaption>Food and Oshikatsu-A way to celebrate your favorite idols and characters! ✿</figcaption>
-                            </figure>
-
-                            <figure class="about-photo" tabindex="0">
-                                <img src="assets/images/photo-04.jpg" alt="A photo with friends">
-                                <figcaption>Big fan of Greek Mythology!</figcaption>
-                            </figure>
-
-                            <figure class="about-photo" tabindex="0">
-                                <img src="assets/images/photo-05.jpg" alt="A photo with friends">
-                                <figcaption>My friends and family in AASA ♡</figcaption>
-                            </figure>
-
-                            <figure class="about-photo" tabindex="0">
-                                <img src="assets/images/photo-06.jpg" alt="A photo with friends">
-                                <figcaption>Support local artists!</figcaption>
-                            </figure>
-
-                            <figure class="about-photo" tabindex="0">
-                                <img src="assets/images/photo-07.jpg" alt="A photo with friends">
-                                <figcaption>Japanese food! I love salmon donburi ♡</figcaption>
-                            </figure>
-
-                            <figure class="about-photo" tabindex="0">
-                                <img src="assets/images/photo-08.jpg" alt="A photo with friends">
-                                <figcaption>Eeveelutions on my birthday!</figcaption>
-                            </figure>
-
-                            <figure class="about-photo" tabindex="0">
-                                <img src="assets/images/photo-09.jpg" alt="A photo with friends">
-                                <figcaption>Iron Lung by Markiplier! He's my favorite Youtube creator >:D</figcaption>
-                            </figure>
-
-                            <figure class="about-photo" tabindex="0">
-                                <img src="assets/images/photo-10.jpg" alt="A photo with friends">
-                                <figcaption>First time at Buc-ee's!</figcaption>
-                            </figure>
-
-                            <figure class="about-photo" tabindex="0">
-                                <img src="assets/images/photo-11.jpg" alt="A photo with friends">
-                                <figcaption>I love going to concerts and listening to live music!</figcaption>
-                            </figure>
-
-                            <figure class="about-photo" tabindex="0">
-                                <img src="assets/images/photo-12.jpg" alt="A photo with friends">
-                                <figcaption>A Lunar New Year shrine in Taiwan! My first time experiencing New Year traditions in my parent's home country.</figcaption>
-                            </figure>
+                        <div class="photo-gallery">
+                            <button class="gallery-photo image-zoom" type="button" data-image="assets/images/photo-01.jpg" data-alt="K-Pop events with my friends!"><img src="assets/images/photo-01.jpg" alt="Behind the scenes photo 1" loading="lazy"><span>K-Pop events with my friends!</span></button>
+                            <button class="gallery-photo image-zoom" type="button" data-image="assets/images/photo-02.jpg" data-alt="Stray Kids Live Concert Movie! My favorite Kpop group !!!"><img src="assets/images/photo-02.jpg" alt="Behind the scenes photo 2" loading="lazy"><span>Stray Kids Live Concert Movie! My favorite Kpop group !!!</span></button>
+                            <button class="gallery-photo image-zoom" type="button" data-image="assets/images/photo-03.jpg" data-alt="Food and Oshikatsu-A way to celebrate your favorite idols and characters! ✿"><img src="assets/images/photo-03.jpg" alt="Behind the scenes photo 3" loading="lazy"><span>Food and Oshikatsu-A way to celebrate your favorite idols and characters! ✿</span></button>
+                            <button class="gallery-photo image-zoom" type="button" data-image="assets/images/photo-04.jpg" data-alt="Big fan of Greek Mythology!"><img src="assets/images/photo-04.jpg" alt="Behind the scenes photo 4" loading="lazy"><span>Big fan of Greek Mythology!</span></button>
+                            <button class="gallery-photo image-zoom" type="button" data-image="assets/images/photo-05.jpg" data-alt="My friends and family in AASA ♡"><img src="assets/images/photo-05.jpg" alt="Behind the scenes photo 5" loading="lazy"><span>My friends and family in AASA ♡</span></button>
+                            <button class="gallery-photo image-zoom" type="button" data-image="assets/images/photo-06.jpg" data-alt="Support local artists!"><img src="assets/images/photo-06.jpg" alt="Behind the scenes photo 6" loading="lazy"><span>Support local artists!</span></button>
+                            <button class="gallery-photo image-zoom" type="button" data-image="assets/images/photo-07.jpg" data-alt="Japanese food! I love salmon donburi ♡"><img src="assets/images/photo-07.jpg" alt="Behind the scenes photo 7" loading="lazy"><span>Japanese food! I love salmon donburi ♡</span></button>
+                            <button class="gallery-photo image-zoom" type="button" data-image="assets/images/photo-08.jpg" data-alt="Eeveelutions on my birthday!"><img src="assets/images/photo-08.jpg" alt="Behind the scenes photo 8" loading="lazy"><span>Eeveelutions on my birthday!</span></button>
+                            <button class="gallery-photo image-zoom" type="button" data-image="assets/images/photo-09.jpg" data-alt="Iron Lung by Markiplier! He's my favorite Youtube creator >:D"><img src="assets/images/photo-09.jpg" alt="Behind the scenes photo 9" loading="lazy"><span>Iron Lung by Markiplier! He's my favorite Youtube creator >:D</span></button>
+                            <button class="gallery-photo image-zoom" type="button" data-image="assets/images/photo-10.jpg" data-alt="First time at Buc-ee's!"><img src="assets/images/photo-10.jpg" alt="Behind the scenes photo 10" loading="lazy"><span>First time at Buc-ee's!</span></button>
+                            <button class="gallery-photo image-zoom" type="button" data-image="assets/images/photo-11.jpg" data-alt="I love going to concerts and listening to live music!"><img src="assets/images/photo-11.jpg" alt="Behind the scenes photo 11" loading="lazy"><span>I love going to concerts and listening to live music!</span></button>
+                            <button class="gallery-photo image-zoom" type="button" data-image="assets/images/photo-12.jpg" data-alt="A Lunar New Year shrine in Taiwan! My first time experiencing New Year traditions in my parents' home country."><img src="assets/images/photo-12.jpg" alt="Behind the scenes photo 12" loading="lazy"><span>A Lunar New Year shrine in Taiwan! My first time experiencing New Year traditions in my parents' home country.</span></button>
                         </div>
                     </section>
                 </div>
-
-                <div class="window-status"><span>Profile: Chase Lin</span><span>3 tabs</span></div>
-            </section>
+                <div class="window-status"><span>Profile: Chase Lin</span><span>2 tabs · 13 photos</span></div>            </section>
 
             <section class="window portfolio-window" data-window="portfolio" aria-labelledby="portfolio-title" hidden>
                 <div class="title-bar">
-                    <div class="window-title" id="portfolio-title"><span>📁</span> Portfolio Explorer</div>
+                    <div class="window-title" id="portfolio-title"><span>📁</span> Projects</div>
                     <div class="window-controls">
                         <button class="window-control minimize" data-action="minimize" aria-label="Minimize">_</button>
                         <button class="window-control maximize" data-action="maximize" aria-label="Maximize">□</button>
                         <button class="window-control close" data-action="close" aria-label="Close">×</button>
                     </div>
                 </div>
-
-                <div class="window-menu">
-                    <span>File</span><span>Edit</span><span>View</span><span>Favorites</span><span>Tools</span><span>Help</span>
-                </div>
-
+                <div class="window-menu"><span>File</span><span>Edit</span><span>View</span><span>Favorites</span><span>Tools</span><span>Help</span></div>
                 <div class="toolbar">
                     <span>◀ Back</span><span>▶ Forward</span><span>⬆ Up</span><span>⌕ Search</span>
                 </div>
-
-                <div class="address-bar">
-                    <span>Address</span>
-                    <code>C:\CHASE\PORTFOLIO\PROJECTS\</code>
-                    <span>↻ Go</span>
-                </div>
-
+                <div class="address-bar"><span>Address</span><code> C:\CHASE\PORTFOLIO\PROJECTS\</code><span>↻ Go</span></div>
                 <div class="window-content explorer-content">
+                    <button class="project-file" data-project="nomtinerary">
+                        <span class="file-art folder-art">✦</span><strong>01. NOMTinerary</strong><small>UI / UX DESIGN</small>
+                    </button>
                     <button class="project-file" data-project="classic-city">
-                        <span class="file-art folder-art">✿</span>
-                        <strong>01. CLASSIC CITY GUIDE</strong>
-                        <small>UX / UI DESIGN</small>
+                        <span class="file-art folder-art">✿</span><strong>02. CLASSIC CITY GUIDE</strong><small>UI / UX DESIGN</small>
                     </button>
-
                     <button class="project-file" data-project="imaginex">
-                        <span class="file-art folder-art">▥</span>
-                        <strong>02. BUSINESS PROCESS</strong>
-                        <small>PROCESS TRANSFORMATION</small>
+                        <span class="file-art folder-art">▥</span><strong>03. BUSINESS PROCESS</strong><small>PROCESS TRANSFORMATION</small>
                     </button>
-
                     <button class="project-file" data-project="hate-crime">
-                        <span class="file-art folder-art">▦</span>
-                        <strong>03. HATE CRIME ANALYSIS</strong>
-                        <small>DATA ANALYTICS</small>
+                        <span class="file-art folder-art">▦</span><strong>04. HATE CRIME ANALYSIS</strong><small>DATA ANALYTICS</small>
                     </button>
-
                     <button class="project-file" data-project="re-archives">
-                        <span class="file-art folder-art">☣</span>
-                        <strong>04. R.E. ARCHIVES</strong>
-                        <small>WEB DEVELOPMENT</small>
+                        <span class="file-art folder-art">☣</span><strong>05. R.E. ARCHIVES</strong><small>WEB DEVELOPMENT</small>
                     </button>
-
                     <button class="project-file" data-open="4020e">
-                        <span class="file-art document-art">⌘</span>
-                        <strong>05. NMIX 4020E</strong>
-                        <small>COURSE PORTFOLIO ↗</small>
+                        <span class="file-art document-art">⌘</span><strong>06. NEW MEDIA WORK</strong><small>COURSE PORTFOLIO ↗</small>
                     </button>
-                </div>
+                    <button class="project-file" data-open="graphic-design">
+                        <span class="file-art folder-art">✧</span><strong>07. GRAPHIC DESIGN</strong><small>SELECTED VISUAL WORK</small>
+                    </button>
 
-                <div class="window-status"><span>5 objects</span><span>My Projects</span></div>
+                </div>
+                <div class="window-status"><span>6 projects + visual work</span><span>My Projects</span></div>
+            </section>
+
+            <section class="window graphic-design-window" data-window="graphic-design" aria-labelledby="graphic-design-window-title" hidden>
+                <div class="title-bar">
+                    <div class="window-title" id="graphic-design-window-title"><span>✧</span> Graphic Design</div>
+                    <div class="window-controls">
+                        <button class="window-control minimize" data-action="minimize" aria-label="Minimize">_</button>
+                        <button class="window-control maximize" data-action="maximize" aria-label="Maximize">□</button>
+                        <button class="window-control close" data-action="close" aria-label="Close">×</button>
+                    </div>
+                </div>
+                <div class="window-menu"><span>File</span><span>Edit</span><span>View</span><span>Help</span></div>
+                <div class="window-content graphic-design-content">
+                    <section class="graphic-design-gallery" aria-labelledby="graphic-design-title">
+                        <div class="graphic-design-heading">
+                            <div><p class="eyebrow">SELECTED VISUAL WORK</p><h2 id="graphic-design-title">Graphic Design <span>♡</span></h2><p>Posters, digital graphics, and creative experiments.</p></div>
+                            <span class="graphic-slide-count" id="graphic-slide-count" aria-live="polite">01 / 03</span>
+                        </div>
+                        <div class="graphic-slide-frame">
+                            <img class="graphic-slide-image" id="graphic-slide-image" src="assets/images/graphic-design/design-01.jpg" alt="Graphic design project 1">
+                            <p class="graphic-slide-placeholder" id="graphic-slide-placeholder" hidden>Add your graphic design image to assets/images/graphic-design/.</p>
+                        </div>
+                        <div class="graphic-slide-info" aria-live="polite">
+                            <div><h3 id="graphic-slide-name">Project 01</h3><p id="graphic-slide-description">Add a short description of this design project.</p></div>
+                            <p class="graphic-slide-date"><span>PROJECT DATE</span><strong id="graphic-slide-date">[Month Year]</strong></p>
+                        </div>
+                        <div class="graphic-slide-controls">
+                            <button type="button" class="graphic-slide-button" data-slide-step="-1" aria-label="Previous graphic design project">←</button>
+                            <div class="graphic-slide-dots" id="graphic-slide-dots" aria-label="Choose a graphic design project"></div>
+                            <button type="button" class="graphic-slide-button" data-slide-step="1" aria-label="Next graphic design project">→</button>
+                        </div>
+                    </section>
+                </div>
+                <div class="window-status"><span>Selected visual work</span><span>Graphic Design</span></div>
             </section>
 
             <section class="window resume-window" data-window="resume" aria-labelledby="resume-title" hidden>
@@ -327,100 +250,93 @@
                         <button class="window-control close" data-action="close" aria-label="Close">×</button>
                     </div>
                 </div>
-
-                <div class="window-menu">
-                    <span>File</span><span>Edit</span><span>Format</span><span>View</span><span>Help</span>
-                </div>
-
+                <div class="window-menu"><span>File</span><span>Edit</span><span>Format</span><span>View</span><span>Help</span></div>
                 <div class="window-content resume-content">
                     <div class="resume-paper">
                         <p class="resume-name">CHASE LIN</p>
-                        <p class="resume-meta">BBA MANAGEMENT INFORMATION SYSTEMS · UNIVERSITY OF GEORGIA</p>
+                        <p class="resume-meta">BBA MANAGEMENT INFORMATION SYSTEMS · UNIVERSITY OF GEORGIA · UPDATED DECEMBER 2026</p>
                         <hr>
-
                         <h3>EDUCATION</h3>
-                        <p><strong>University of Georgia — Terry College of Business</strong><br>BBA, Management Information Systems · Concentration: Data Analysis<br>Certificates: New Media Studies, Lean Six Sigma Yellow Belt, Arch Ready Career Impact</p>
-
+                        <p class="resume-row"><strong>University of Georgia — Terry College of Business</strong><span class="resume-date">[Mon YYYY] – [Mon YYYY]</span></p>
+                        <p>BBA, Management Information Systems · Concentration: Data Analysis<br>Certificates: New Media Studies, Lean Six Sigma Yellow Belt, Arch Ready Career Impact</p>
                         <h3>EXPERIENCE & SELECTED WORK</h3>
-                        <p><strong>Everel America</strong> — Website redesign, product marketing, and digital strategy.</p>
-                        <p><strong>UGA Pride Center</strong> — Graphic design and digital communications.</p>
-                        <p><strong>ImagineX</strong> — Business process transformation and AI-readiness consulting.</p>
-                        <p><strong>Selected Projects</strong> — Tableau data analysis and SQL database development.</p>
-
+                        <p class="resume-row"><strong>Everel America</strong><span class="resume-date">[May 2026] – [Oct 2026]</span></p>
+                        <p>Website redesign, product marketing, and digital strategy.</p>
+                        <p class="resume-row"><strong>UGA Pride Center</strong><span class="resume-date">[Aug 2025] – [Present]</span></p>
+                        <p>Graphic design and digital communications.</p>
+                        <p class="resume-row"><strong>ImagineX</strong><span class="resume-date">[Mar 2026] – [Apr 2026]</span></p>
+                        <p>Business process transformation and AI-readiness consulting.</p>
+                        <p class="resume-row"><strong>Selected Projects</strong><span class="resume-date">[Mar 2026] – [Apr 2026]</span></p>
+                        <p>Tableau data analysis and SQL database development.</p>
                         <h3>LEADERSHIP & INVOLVEMENT</h3>
-                        <p><strong>QStone</strong> — Treasurer.</p>
-                        <p><strong>Asian American Student Association</strong> — Tech Committee Head and Skit Director.</p>
-                        <p><strong>UGA Student Technology Fee Advisory Committee</strong> — Student Representative.</p>
-
+                        <p class="resume-row"><strong>QStone</strong><span class="resume-date">[Jan 2026] – [Present]</span></p>
+                        <p>Treasurer.</p>
+                        <p class="resume-row"><strong>Asian American Student Association</strong><span class="resume-date">[Jun 2025] – [Present]</span></p>
+                        <p>Tech Committee Head and Skit Director.</p>
+                        <p class="resume-row"><strong>UGA Student Technology Fee Advisory Committee</strong><span class="resume-date">[Aug 2026] – [Present]</span></p>
+                        <p>Student Representative.</p>
                         <h3>TOOLS</h3>
                         <p>Python · SQL · Tableau · Excel · Figma · HTML · CSS · JavaScript · PowerPoint</p>
-                        <p class="resume-footnote">For a complete and current version, use the PDF download below.</p>
                     </div>
-
-                    <a class="retro-button" href="assets/documents/Chase-Lin-Resume.pdf" target="_blank" rel="noopener">Open / download PDF ↗</a>
+                    <a class="retro-button" href="assets/images/resume.png" target="_blank" rel="noopener">Open resume image ↗</a>
+                    <p class="tiny-note">Resume preview: assets/images/resume.png</p>
                 </div>
-
-                <div class="window-status"><span>Text document</span><span>Read only</span></div>
+                <div class="window-status"><span>Text document · Updated December 2026</span><span>Read only</span></div>
             </section>
-
             <section class="window contact-window" data-window="contact" aria-labelledby="contact-title" hidden>
                 <div class="title-bar">
-                    <div class="window-title" id="contact-title"><span>✉</span> E-mail — Contact</div>
+                    <div class="window-title" id="contact-title"><span>✉</span> Contact.exe</div>
                     <div class="window-controls">
                         <button class="window-control minimize" data-action="minimize" aria-label="Minimize">_</button>
                         <button class="window-control maximize" data-action="maximize" aria-label="Maximize">□</button>
                         <button class="window-control close" data-action="close" aria-label="Close">×</button>
                     </div>
                 </div>
-
-                <div class="window-menu"><span>Message</span><span>Options</span><span>Help</span></div>
-
+                <div class="window-menu"><span>File</span><span>Message</span><span>Options</span><span>Help</span></div>
                 <div class="window-content contact-content">
-                    <div class="mail-stamp">♡</div>
-                    <p class="eyebrow">LET'S GET IN TOUCH</p>
-                    <h2>Have a project in mind?</h2>
-                    <p>I'd love to hear from you. Send me a message or find me around the internet.</p>
-                    <a class="retro-button" href="mailto:claire.lin2945@gmail.com">Compose e-mail ↗</a>
-
-                    <div class="social-links">
-                        <a href="https://www.linkedin.com/in/chase-lin-uga/" aria-label="LinkedIn profile">LinkedIn</a>
-                        <a href="https://github.com/cinnamotz" aria-label="GitHub profile">GitHub</a>
+                    <div class="hello-marquee" aria-hidden="true">
+                        <div class="hello-track">
+                            <span>HELLO ✦ 你好 ✦ こんにちは ✦ 안녕 ✦ HOLA ✦ HELLO ✦ 你好 ✦ こんにちは ✦ 안녕 ✦ HOLA ✦</span>
+                            <span>HELLO ✦ 你好 ✦ こんにちは ✦ 안녕 ✦ HOLA ✦ HELLO ✦ 你好 ✦ こんにちは ✦ 안녕 ✦ HOLA ✦</span>
+                        </div>
                     </div>
+                    <div class="mail-stamp">♡</div>
+                    <p class="eyebrow">A LITTLE HELLO GOES A LONG WAY</p>
+                    <h2>Connect with me! ♡</h2>
+                    <p>Have a question, a fun idea, a project in mind, or just want to say hi? My inbox is open. Come say hello — I promise I'm friendlier than this computer looks!</p>
+                    <a class="retro-button" href="mailto:claire.lin2945@gmail.com">Say hello! ↗</a>
+                    <div class="social-links">
+                        <a href="#" aria-label="LinkedIn profile">LinkedIn</a>
+                        <a href="#" aria-label="GitHub profile">GitHub</a>
+                        <a href="#" aria-label="Instagram profile">Instagram</a>
+                    </div>
+                    <p class="tiny-note">Find me around the internet, or drop a note in my inbox. ♡</p>
                 </div>
-
                 <div class="window-status"><span>Ready</span><span>1 message</span></div>
             </section>
 
             <section class="window favorites-window" data-window="favorites" aria-labelledby="favorites-title" hidden>
                 <div class="title-bar">
-                    <div class="window-title" id="favorites-title"><span>♥</span> Favorites.wpl</div>
+                    <div class="window-title" id="favorites-title"><span>♡</span> Favorites.wpl</div>
                     <div class="window-controls">
                         <button class="window-control minimize" data-action="minimize" aria-label="Minimize">_</button>
                         <button class="window-control maximize" data-action="maximize" aria-label="Maximize">□</button>
                         <button class="window-control close" data-action="close" aria-label="Close">×</button>
                     </div>
                 </div>
-
                 <div class="window-content favorites-content">
                     <h2>Little things I love ♡</h2>
-
                     <div class="favorite-grid">
-                        <div><span>🎮</span><strong>GAMES</strong><small>Resident Evil · Zelda</small></div>
+                        <div><span>📺</span><strong>ANIME</strong><small>Apothecary Diaries · Ace of the Diamond</small></div>
                         <div><span>🎧</span><strong>MUSIC</strong><small>Stray Kids · MICO · ONE OK ROCK</small></div>
                         <div><span>📓</span><strong>HOBBIES</strong><small>Journaling · Collage</small></div>
-                        <div><span>🐈</span><strong>SOFT SPOTS</strong><small>Cats · Coffee · Bubble tea</small></div>
+                        <div><span>🐈</span><strong>SOFT SPOTS</strong><small>Cats · Hot Matcha · Bubble tea</small></div>
                     </div>
-
                     <div class="playlist">
                         <p class="eyebrow">NOW PLAYING — PERSONAL MIX</p>
-                        <ol>
-                            <li>Stray Kids — ATE</li>
-                            <li>MICO — When the Lights Turn On</li>
-                            <li>ONE OK ROCK — DETOX</li>
-                        </ol>
+                        <ol><li>Stray Kids — ATE</li><li>MICO — When the Lights Turn On</li><li>ONE OK ROCK — DETOX</li></ol>
                     </div>
                 </div>
-
                 <div class="window-status"><span>4 favorites</span><span>♡</span></div>
             </section>
 
@@ -433,29 +349,15 @@
                         <button class="window-control close" data-action="close" aria-label="Close">×</button>
                     </div>
                 </div>
-
                 <div class="window-content computer-content">
-                    <div class="computer-row">
-                        <span>▣</span>
-                        <div><strong>Local Disk (C:)</strong><small>CHASE.EXE personal archive</small></div>
-                    </div>
-
-                    <div class="computer-row">
-                        <span>🌐</span>
-                        <div><strong>Internet</strong><small>A little corner of the web</small></div>
-                    </div>
-
-                    <div class="computer-row">
-                        <span>📁</span>
-                        <div><strong>My Projects</strong><small>3 featured projects</small></div>
-                        <button data-open="portfolio">Open</button>
-                    </div>
+                    <div class="computer-row"><span>▣</span><div><strong>Local Disk (C:)</strong><small>CHASE.EXE personal archive</small></div></div>
+                    <div class="computer-row"><span>🌐</span><div><strong>Internet</strong><small>A curated corner of the interwebs</small></div></div>
+                    <div class="computer-row"><span>📁</span><div><strong>My Projects</strong><small>7 featured projects</small></div><button data-open="portfolio">Open</button></div>
                 </div>
-
                 <div class="window-status"><span>3 objects</span><span>System folder</span></div>
             </section>
 
-            <section class="window help-window" data-window="help" aria-labelledby="help-title">
+            <section class="window help-window" data-window="help" aria-labelledby="help-title" hidden>
                 <div class="title-bar">
                     <div class="window-title" id="help-title"><span>?</span> Help Center</div>
                     <div class="window-controls">
@@ -464,7 +366,6 @@
                         <button class="window-control close" data-action="close" aria-label="Close">×</button>
                     </div>
                 </div>
-
                 <div class="window-content help-content">
                     <h2>How to use this desktop</h2>
                     <p><strong>Double-click</strong> a desktop icon to open a window.</p>
@@ -472,56 +373,31 @@
                     <p><strong>Minimize</strong> a window to keep it in the taskbar.</p>
                     <p><strong>Maximize</strong> a window to fill the desktop.</p>
                     <p><strong>Close</strong> a window when you're finished.</p>
-                    <p>Use the Start menu or taskbar to find your way around. Have fun exploring!</p>
+                    <p>Use the Start menu or taskbar to find your way around. This page is best experienced on desktop. Have fun exploring!</p>
                 </div>
-
                 <div class="window-status"><span>CHASE.EXE Help</span><span>v1.0</span></div>
             </section>
 
-            <section class="window recycle-window" data-window="recycle" aria-labelledby="recycle-title" hidden>
-                <div class="title-bar">
-                    <div class="window-title" id="recycle-title"><span>♻</span> Recycle Bin</div>
-                    <div class="window-controls">
-                        <button class="window-control minimize" data-action="minimize" aria-label="Minimize">_</button>
-                        <button class="window-control maximize" data-action="maximize" aria-label="Maximize">□</button>
-                        <button class="window-control close" data-action="close" aria-label="Close">×</button>
-                    </div>
-                </div>
 
-                <div class="window-content recycle-content">
-                    <span>♡</span>
-                    <p>The Recycle Bin is empty.</p>
-                    <small>Nothing to see here... for now.</small>
-                </div>
-
-                <div class="window-status"><span>0 objects</span><span>Recycle Bin</span></div>
-            </section>
         </main>
 
         <footer class="taskbar">
             <button class="start-button" id="start-button" aria-expanded="false"><span>▦</span> Start</button>
             <div class="taskbar-divider"></div>
-
             <div class="quick-launch">
-                <button data-open="portfolio" aria-label="Open portfolio">📁</button>
-                <button data-open="contact" aria-label="Open e-mail">✉</button>
+                <button data-open="portfolio" aria-label="Open portfolio">▧</button>
+                <button data-open="contact" aria-label="Open contact">✉</button>
             </div>
-
             <div class="taskbar-windows" id="taskbar-windows"></div>
-
-            <div class="system-tray">
-                <span>◖))</span>
-                <span id="bottom-clock">9:41 PM</span>
-            </div>
+            <div class="system-tray"><span>◖))</span><span id="bottom-clock">9:41 PM</span></div>
         </footer>
 
         <div class="start-menu" id="start-menu" hidden>
             <div class="start-side"><span>CHASE.EXE</span></div>
-
             <div class="start-menu-items">
-                <button data-open="welcome"><span>♥</span> Welcome</button>
+                <button data-open="welcome"><span>♡</span> Welcome</button>
                 <button data-open="about"><span>👤</span> About Me</button>
-                <button data-open="portfolio"><span>📁</span> Portfolio Explorer</button>
+                <button data-open="portfolio"><span>📁</span> Projects</button>
                 <button data-open="resume"><span>▤</span> Resume</button>
                 <button data-open="favorites"><span>♫</span> Favorites</button>
                 <button data-open="contact"><span>✉</span> Contact</button>
@@ -530,17 +406,50 @@
             </div>
         </div>
 
+        <aside class="music-player" id="music-player" aria-label="Spotify mini player">
+            <div class="music-player-titlebar">
+                <div class="music-player-brand"><span class="music-player-mark">♫</span><span>CHASE.EXE — WINAMP</span></div>
+                <button class="music-player-toggle" id="music-player-toggle" type="button" aria-expanded="true" aria-controls="music-player-body" aria-label="Collapse music player">−</button>
+            </div>
+            <div class="music-player-body" id="music-player-body">
+                <div class="music-player-screen">
+                    <div class="music-player-disc" aria-hidden="true">♫</div>
+                    <div class="music-player-track">
+                        <strong>NOW PLAYING</strong>
+                        <span id="music-player-status">Spotify playlist</span>
+                        <small>YOUR DESKTOP SOUNDTRACK</small>
+                    </div>
+                    <span class="music-player-led" aria-hidden="true"></span>
+                </div>
+                <div class="spotify-embed-wrap" id="spotify-embed-wrap">
+                    <p class="spotify-setup-message" id="spotify-setup-message">Add your Spotify playlist link in <code>script.js</code> to start listening.</p>
+                    <iframe id="spotify-embed" title="Spotify music player" src="about:blank" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" hidden></iframe>
+                </div>
+                <div class="music-player-footer"><span>♫ STEREO</span><span>MP3 / SPOTIFY</span><span>♡</span></div>
+            </div>
+        </aside>
+
+        <div class="image-lightbox" id="image-lightbox" hidden role="dialog" aria-modal="true" aria-label="Enlarged photo">
+            <button class="lightbox-close" type="button" aria-label="Close enlarged photo">×</button>
+            <img id="lightbox-image" src="" alt="">
+            <p id="lightbox-caption"></p>
+        </div>
         <div class="toast" id="toast" role="status" aria-live="polite">Welcome to CHASE.EXE ♡</div>
     </div>
 
     <template id="project-template">
-        <div class="project-detail">
-            <p class="eyebrow project-category"></p>
-            <h2 class="project-heading"></h2>
-            <img class="project-detail-image" alt="">
-            <p class="project-description"></p>
-            <div class="project-extra"></div>
-        </div>
+        <article class="project-detail">
+            <header class="project-intro">
+                <p class="eyebrow project-category"></p>
+                <h2 class="project-heading"></h2>
+                <p class="project-description"></p>
+                <div class="project-meta"></div>
+                <div class="project-extra"></div>
+            </header>
+            </div>
+            <img class="project-detail-image" alt="" hidden>
+            <div class="project-sections"></div>
+        </article>
     </template>
 </body>
 </html>
